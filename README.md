@@ -1,2 +1,3 @@
-# elm-model-dashboard
-Elm Company operating model dashboard with Teach tab. Unofficial, not investment advice.
+# Elm Model Dashboard
+
+Unofficial. Not investment advice.
