@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><title>Elm Model Dashboard</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><title>Elm Model Dashboard</title><meta name="description" content="Elm after Thiqah: durable growth? Plain-first dashboard, charts, panels and Teach. Unofficial, not investment advice."><meta property="og:title" content="Elm after Thiqah: what changed?"><meta property="og:description" content="Low-double-digit growth if Digital mix and payables hold. Charts, proof and Teach."><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -860,13 +860,179 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 @media(prefers-reduced-motion:reduce){.hero3d{background:none}}
 @media print{.hero3d{display:none}}
 </style>
-</head><body data-tab="dashboard">
+<style>/* floating glass nav v2: nav only, scrubber separate strip */
+.stickyhead{top:8px;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
+.stickyhead .topbar{pointer-events:auto;margin:0 clamp(8px,2vw,20px);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.14);background:color-mix(in srgb,var(--glass) 82%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
+.topbar-in{padding:8px clamp(14px,3vw,24px)}
+.stickyhead .scrubbar{pointer-events:auto;margin:8px clamp(8px,2vw,20px) 0;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--glass) 72%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px)}
+html{scroll-padding-top:calc(var(--headH) + 36px)}
+@media(max-width:860px){.stickyhead{top:6px}.stickyhead .topbar,.stickyhead .scrubbar{margin-inline:6px;border-radius:16px}}
+</style><style>/* reader-guide-v3 plain first, depth on tap */
+.guide{margin:28px 0 0;background:var(--surface,#fff);border:1px solid var(--line);border-radius:18px;padding:22px}
+.guide h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+.guide .g-sub{color:var(--ink2);margin:0 0 16px;max-width:62ch}
+.g-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g-step{background:var(--bg);border:1px solid var(--line2,var(--line));border-radius:14px;padding:14px}
+.g-step b{display:block;margin-bottom:6px}.g-step p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.guide details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.guide summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.guide details p,.guide details li{color:var(--ink2);line-height:1.6}
+.sec-guide{max-width:68ch;color:var(--ink2);font-size:16.5px;line-height:1.6;margin:8px 0 0}
+.sec-guide b{color:var(--ink)}
+.t-orient{max-width:68ch;margin:14px auto 0;color:inherit;opacity:.85;line-height:1.6;text-align:left}
+@media(max-width:860px){.g-steps{grid-template-columns:1fr 1fr}.guide{padding:16px}}
+@media(max-width:520px){.g-steps{grid-template-columns:1fr}}
+</style><style>/* phone-premium-v4 LinkedIn phone first: calm, concise */
+@media(max-width:640px){
+ body{font-size:15.5px}
+ .stickyhead{top:6px}
+ .stickyhead .topbar{margin-inline:8px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+ .topbar-in{padding:8px 10px;gap:6px;flex-wrap:wrap}
+ .topbar .brand{font-size:14px}
+ .topbar .badge,.topbar .meta{display:none!important}
+ .topbar .pillbtn{min-height:36px;padding:6px 11px;font-size:13px}
+ .tabseg{order:10;flex:1 1 100%;padding:3px}
+ .tabseg button{min-height:38px;padding:6px 10px;font-size:14px}
+ .stickyhead .scrubbar{margin:6px 8px 0;border-radius:14px}
+ .scrub-in{padding:6px 10px!important;gap:8px!important}
+ .scrub-read{display:none!important}
+ .scrub-ticks{font-size:9.5px!important}
+ .tile{padding:34px 0!important}
+ .hero-tile{padding:22px 0 30px!important}
+ .wrap{padding-inline:18px!important}
+ h1{font-size:31px!important;line-height:1.08!important;letter-spacing:-.03em;margin-bottom:12px!important}
+ .lede{font-size:15px!important;line-height:1.55!important}
+ .fresh{font-size:12px!important;margin-top:10px!important}
+ .hero-strip{gap:7px!important;margin-top:14px!important}
+ .hero-strip button{padding:10px 6px!important;min-height:58px!important;border-radius:14px!important}
+ .hero-strip .hs-n{font-size:17px!important}
+ .hero-strip .hs-l{font-size:10px!important}
+ .controls{margin-top:14px!important;width:100%}
+ .controls button{flex:1;padding:9px 6px!important;font-size:13.5px!important}
+ .controls small{display:none!important}
+ .verdict{padding:20px!important;border-radius:18px!important;margin-top:16px}
+ .hero3d{height:150px!important}
+ .guide{padding:18px!important;border-radius:18px;margin-top:20px}
+ .guide h3{font-size:19px}
+ .g-steps{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+ .g-steps::-webkit-scrollbar{display:none}
+ .g-step{flex:0 0 82%;scroll-snap-align:start;padding:16px}
+ .g-step p{font-size:14.5px}
+ .sec-head h2{font-size:30px!important;letter-spacing:-.03em}
+ .sec-guide{font-size:15px!important;line-height:1.55!important}
+ .card{border-radius:16px!important}
+ .dock{left:10px!important;right:10px!important;border-radius:18px!important;padding:5px!important}
+ .dock button{min-height:46px!important;font-size:11px!important}
+}
+</style><style>/* merged-phone-v5 sections-top */ @media(max-width:640px){.topbar .dd{display:block!important}.topbar [data-panel=sources]{display:none!important}} /* merged-phone-v5 animated scroll + everything kept + top panels */
+#phoneProgress{position:fixed;top:0;left:0;height:4px;width:0;background:#00737A;z-index:80;border-radius:0 4px 4px 0}
+@media(max-width:640px){
+ html{scroll-snap-type:y proximity}
+ section.tile{scroll-snap-align:start;scroll-margin-top:150px}
+ .stickyhead{z-index:70}
+ .sec-head h2{font-size:32px!important}
+ .card,.guide{box-shadow:0 10px 30px rgba(0,0,0,.05)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+</style>
+<script>addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.id='phoneProgress';document.body.appendChild(b);
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;b.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true})});</script><style>/* phone-short-v6 one screen per chapter, swipe depth */
+@media(max-width:640px){
+ .fresh,.controls,.mode-banner{display:none!important}
+ .hero3d{height:110px!important}
+ .tile{padding:26px 0!important}
+ .grid,.grid2,.explainers,.sens-grid,.conditions{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;margin-inline:-18px;padding:4px 18px 12px}
+ .grid::-webkit-scrollbar,.grid2::-webkit-scrollbar,.explainers::-webkit-scrollbar,.sens-grid::-webkit-scrollbar,.conditions::-webkit-scrollbar{display:none}
+ .grid>.card,.grid2>.card,.explainers>* ,.sens-grid>* ,.conditions>*{flex:0 0 86%;scroll-snap-align:start}
+ .scene{height:260px!important}
+ .bridge{padding:16px!important}
+ .sec-guide{font-size:14.5px!important}
+}
+</style><style>/* phone-app-v7 superseded */ @media(max-width:640px){#teachView .t-hud{top:0!important}#progress{display:none!important}} /* phone-app-v7 no page scroll, top panels switch screens, everything kept */
+@media(max-width:640px){
+ html{scroll-snap-type:none!important}
+ body{height:100dvh;overflow:hidden}
+ main#main{height:calc(100dvh - 168px);overflow:hidden;position:relative}
+ main#main>section.tile{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:96px!important;scrollbar-width:none}
+ main#main>section.tile::-webkit-scrollbar{display:none}
+ main#main>section.tile.phone-on{display:block;animation:phoneIn .38s cubic-bezier(.22,1,.36,1)}
+ @keyframes phoneIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ if(innerWidth>640)return;
+ const tiles=[...document.querySelectorAll('main#main>section.tile')];
+ const show=id=>{let found=false;tiles.forEach(s=>{const on=s.id===id; s.classList.toggle('phone-on',on); if(on){found=true;s.scrollTop=0}});
+   if(!found&&tiles[0])tiles[0].classList.add('phone-on');
+   document.querySelectorAll('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.target===id));};
+ show('top');
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-target]'); if(!b)return;
+   const id=b.dataset.target; if(document.getElementById(id)&&document.getElementById(id).classList.contains('tile')){e.preventDefault();show(id);}
+ },true);
+ window.__elmShow=show;
+});
+</script><style>/* sections-fix-v8 phone dropdown above scrubber */
+@media(max-width:640px){
+ .dd{position:static!important}
+ .dd-menu{position:fixed!important;top:132px!important;left:12px!important;right:12px!important;min-width:0!important;z-index:95!important;border-radius:18px!important;padding:8px!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important}
+ .dd.open .dd-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:4px}
+ .dd-menu button{min-height:50px!important;border-radius:12px!important;font-size:15px!important}
+}
+</style><style>/* swarm-fix-v9 */
+@media(max-width:640px){
+ body{display:flex;flex-direction:column}
+ .stickyhead{flex:none}
+ main#main{flex:1;min-height:0;height:auto!important}
+ #teachView{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:96px}
+ .topbar .pillbtn{min-height:44px!important}
+ .sens-grid{display:flex!important;flex-direction:column;overflow:visible!important;margin-inline:0!important;padding-inline:0!important}
+ .sens-grid>*{flex:none!important;width:100%}
+ .dd-menu{top:calc(var(--headH,150px) + 14px)!important}
+ #phoneProgress{display:none!important}
+ .scrub-ticks button{min-height:32px;min-width:34px}
+}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const mq=matchMedia('(max-width:640px)');
+ const measure=()=>{const h=document.querySelector('.stickyhead');if(h)document.documentElement.style.setProperty('--headH',h.getBoundingClientRect().height+'px')};
+ measure();addEventListener('resize',measure);setTimeout(measure,600);
+ const tiles=[...document.querySelectorAll('main#main>section.tile')];
+ let cur='top';const saved={};
+ const show=id=>{const prev=tiles.find(s=>s.classList.contains('phone-on'));if(prev)saved[prev.id]=prev.scrollTop;
+  tiles.forEach(s=>s.classList.toggle('phone-on',s.id===id));cur=id;
+  const el=document.getElementById(id);if(el){el.scrollTop=saved[id]||0;requestAnimationFrame(()=>el.querySelectorAll('.rv,.reveal').forEach(x=>x.classList.add('in')))}
+  const dockMap={sensitivity:'charts',breaks:'charts',model:'charts'};
+  document.querySelectorAll('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.target===(dockMap[id]||id)));};
+ if(mq.matches)show('top');
+ mq.addEventListener('change',e=>{measure();if(e.matches)show(cur||'top')});
+ document.addEventListener('click',e=>{if(!mq.matches)return;const b=e.target.closest('[data-target]');if(!b)return;
+  const el=document.getElementById(b.dataset.target);if(el&&el.classList.contains('tile')){e.preventDefault();e.stopPropagation();show(b.dataset.target);
+   const dd=document.querySelector('.dd.open');if(dd)dd.classList.remove('open');}},true);
+});
+</script><style>/* swarm2-fix-v10 */
+@media(max-width:640px){.sens-out{position:sticky;bottom:84px;background:var(--surface,#fff);z-index:5;border-radius:14px;padding:10px}}
+</style><style>/* swarm-final-v11 */
+@media(max-width:640px){
+ .controls{display:flex!important}
+ .topbar [data-panel=sources]{display:inline-flex!important}
+ .topbar .pillbtn{padding:8px 10px!important;font-size:13px!important}
+ .brand{font-size:14px!important}
+ .stickyhead .scrub{padding:6px 10px!important}
+}
+.stickyhead{background:linear-gradient(180deg,var(--bg,#f5f5f7) 82%,transparent)!important}
+</style>
+<script>addEventListener('DOMContentLoaded',()=>{const ex=document.querySelector('.explainers');if(ex&&innerWidth<=640&&!document.getElementById('sceneNext')){
+ const b=document.createElement('button');b.id='sceneNext';b.className='pillbtn';b.textContent='Next 3D scene →';b.style.cssText='min-height:48px;margin:8px 0';
+ b.onclick=()=>ex.scrollBy({left:ex.clientWidth*.86,behavior:'smooth'});ex.parentNode.insertBefore(b,ex.nextSibling);}});</script></head><body data-tab="dashboard">
 <a class="skip" href="#main">Skip to content</a>
 
 <div id="glow" aria-hidden="true"></div>
 <div class="stickyhead"><header class="topbar"><div class="topbar-in">
 <span class="brand">Elm Company (7203)</span>
-<span class="meta hide-m">Operating model · SAR m</span>
+<span class="meta hide-m">Operating model · SAR billion</span>
 <nav class="tabseg" role="tablist" aria-label="View"><button type="button" role="tab" id="tabDashboard" aria-selected="true" aria-controls="main">Dashboard</button><button type="button" role="tab" id="tabTeach" aria-selected="false" aria-controls="teachView" tabindex="-1">Teach</button></nav>
 <span class="sp"></span>
 <span class="badge"><span class="hide-m">Independent audit </span>PASS<span class="hide-m"> · 17 Dec 2026</span></span>
@@ -877,7 +1043,7 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 <button type="button" role="menuitem" data-target="scenes">3D</button>
 <button type="button" role="menuitem" data-target="charts">Charts</button>
 <button type="button" role="menuitem" data-target="sensitivity">Sensitivity</button>
-<button type="button" role="menuitem" data-target="breaks">Breaks if</button></span></span>
+<button type="button" role="menuitem" data-target="breaks">Breaks if</button><button type="button" role="menuitem" data-target="model">Model + checks</button></span></span>
 <button type="button" class="pillbtn" id="themeBtn" aria-label="Switch colour theme">Theme</button>
 <button type="button" class="pillbtn" data-panel="sources">Sources</button>
 </div></header>
@@ -892,11 +1058,11 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 <section class="tile white hero-tile" id="top"><div class="wrap"><div class="hero-grid">
 <div>
 <h1>Elm growth after Thiqah: durable? <span class="cont">Low-double-digit, if mix and payables hold.</span></h1>
-<p class="lede">2025 increase SAR 2,058m <span class="tag derived">Derived</span> · Thiqah SAR 1,088m <span class="tag actual">Actual</span> · Underlying +13.1% <span class="tag derived">Derived</span></p>
+<p class="lede">2025 increase SAR 2.06 billion <span class="tag derived">Derived</span> · Thiqah SAR 1.09 billion <span class="tag actual">Actual</span> · Underlying +13.1% <span class="tag derived">Derived</span></p>
 <p class="fresh"><span class="fdot" aria-hidden="true"></span><span>Saved copy · FY2025 audited · Q3 2026 interim · Reference 15 Dec 2026</span></p>
 <div class="hero-strip" aria-label="Headline figures, tap for detail">
 <button type="button" data-panel="revenue"><span class="hs-n">13.1%</span><span class="hs-l">Underlying growth 2025 · Derived</span></button>
-<button type="button" data-panel="conversion"><span class="hs-n">~113%</span><span class="hs-l">Cash conversion · Derived</span></button>
+<button type="button" data-panel="conversion"><span class="hs-n">~113%</span><span class="hs-l">Clean-year cash conversion · Analytics</span></button>
 <button type="button" data-panel="margin"><span class="hs-n">~86.1%</span><span class="hs-l">Digital share of gross profit · Derived</span></button>
 </div>
 <div class="controls" role="group" aria-label="Highlight period">
@@ -912,31 +1078,51 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 <button type="button" class="pillbtn" data-panel="checks">Checks</button>
 </aside>
 </div>
-<div class="bridge reveal" id="bridge"><h3>2024 → 2025 revenue bridge · SAR m</h3>
+<div class="guide reveal" aria-label="Start here">
+<h3>Start here. 30 seconds.</h3>
+<p class="g-sub">New to Elm? Read these four boxes. Everything below is proof for them.</p>
+<div class="g-steps">
+<div class="g-step"><b>1. What Elm does</b><p>Sells digital services. Main engine: Digital Business, online platforms. Second: BPO, doing clients' back-office work. Professional Services is tiny.</p></div>
+<div class="g-step"><b>2. What changed</b><p>Thiqah joined from 30 April 2025. It added SAR 1.09 billion of the SAR 2.06 billion revenue increase. The rest still grew: underlying +13.1%.</p></div>
+<div class="g-step"><b>3. The one question</b><p>Was 2025 growth bought once, or can Elm keep growing after Thiqah is fully counted?</p></div>
+<div class="g-step"><b>4. The answer</b><p>Probably low-double-digit growth. Only if Digital stays the profit engine and Elm keeps paying suppliers slowly. Both are tested below.</p></div>
+</div>
+<details><summary>Words used on this page, in plain English</summary>
+<ul>
+<li><b>Actual:</b> reported in filings. <b>Derived:</b> calculated from reported numbers. <b>Analytics:</b> my model estimate, not a company forecast.</li>
+<li><b>Mix:</b> how much of sales comes from Digital. Digital earns far more profit per riyal, so mix moves total profit.</li>
+<li><b>Gross margin:</b> profit left after direct delivery cost, before overheads.</li>
+<li><b>Payables days:</b> how long Elm waits before paying suppliers. Longer wait = cash stays in Elm longer.</li>
+<li><b>Cash conversion:</b> cash generated compared with reported profit. Over 100% usually means timing, not magic.</li>
+</ul></details>
+<details><summary>How to read this page in 3 minutes</summary>
+<p>Verdict first. Numbers second. Tap any card for depth. Charts show the path. Sensitivity asks what if I am wrong. Breaks if lists the warning signs to watch in future filings. Teach, top right, teaches the same story step by step.</p></details>
+</div>
+<div class="bridge reveal" id="bridge"><h3>2024 → 2025 revenue bridge · SAR billion</h3>
 <p class="sub">Thiqah from 30 Apr 2025 <span class="tag actual">Actual</span> · Underlying +13.1% <span class="tag derived">Derived</span></p>
 <div class="bridge-rows" id="bridgeRows"></div></div>
 </div></section>
 
 <section class="tile grey" id="numbers"><div class="wrap">
-<div class="sec-head reveal"><h2>Numbers.</h2></div>
+<div class="sec-head reveal"><h2>Numbers.</h2><p class="sec-guide"><b>What you are looking at:</b> the headline figures for the year picked in the scrubber above. <b>Why it matters:</b> growth, profit and cash in one glance. Tap any number to see where it came from.</p></div>
 <section class="kpis reveal" id="kpis" aria-label="Headline figures, swipe on phone"></section><div class="rail-dots" id="kpiDots" aria-hidden="true"></div>
 </div></section>
 
 <section class="tile white" id="explore"><div class="wrap">
-<div class="sec-head reveal"><h2>Panels.</h2></div>
+<div class="sec-head reveal"><h2>Panels.</h2><p class="sec-guide"><b>What you are looking at:</b> one topic per panel. <b>Why it matters:</b> open only the topic you doubt. Each panel states its claim, evidence and what would prove it wrong.</p></div>
 <div class="types" id="typeGrid"></div><div class="rail-dots" id="typeDots" aria-hidden="true"></div>
 </div></section>
 
 <section class="tile grey" id="scenes"><div class="wrap">
-<div class="sec-head reveal"><h2>3D.</h2></div>
+<div class="sec-head reveal"><h2>3D.</h2><p class="sec-guide"><b>What you are looking at:</b> the two ideas words explain badly, shown as objects. Payables is waiting to pay. Mix is which engine earns the profit. Drag, pinch, tap.</p></div>
 <section class="explainers" aria-label="Embedded 3D explainers">
 <article class="card scene-card reveal">
 <div class="scene-head">
 <div><span class="tag analytics">3D interactive</span> <span class="tag actual">Actual</span> <span class="tag derived">Derived</span></div>
 <h3 style="font-size:22px;margin-top:10px">Payables: why conversion is ~113%, not 85%</h3>
-<p class="sub" style="font-size:14.5px">Dec 2025 · Gap SAR 338m</p>
+<p class="sub" style="font-size:14.5px">Dec 2025 · Gap SAR 338 million</p>
 </div>
-<div class="scene" id="scenePay"><div class="scene-fallback"><span class="sf-n">SAR 338m</span><span class="sf-l">Net working capital gap, Dec 2025 · Actual<br>Waiting SAR 5,227m · Held SAR 4,889m</span></div><div class="scene-overlay"><span class="scene-pill" id="payPill">Dec 2025 actual</span><span class="scene-pill green" id="payConv">Conversion ~127% at 134d</span></div><div class="scene-hint">Drag · pinch · tap</div></div>
+<div class="scene" id="scenePay"><div class="scene-fallback"><span class="sf-n">SAR 338 million</span><span class="sf-l">Net working capital gap, Dec 2025 · Actual<br>Waiting SAR 5.23 billion · Held SAR 4.89 billion</span></div><div class="scene-overlay"><span class="scene-pill" id="payPill">Dec 2025 actual</span><span class="scene-pill green" id="payConv">Conversion ~127% at 134d</span></div><div class="scene-hint">Drag · pinch · tap</div></div>
 <div class="scene-controls" role="group" aria-label="Payables scene view controls">
 <button type="button" data-scene="pay" data-act="left">⟲ Rotate left</button>
 <button type="button" data-scene="pay" data-act="right">Rotate right ⟳</button>
@@ -973,14 +1159,14 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 </div>
 <div class="chips" id="digChips"></div>
 <div class="inspect" id="digInspect" aria-live="polite"></div>
-<p class="scene-foot">2025 revenue 9,465 · Gross profit 3,678 <span class="tag actual">Actual</span><br>Margin: Digital 47.1% · BPO 18.5% · Model Digital share 74.1–75.7% (band 73–76%) <span class="tag analytics">Analytics</span></p>
+<p class="scene-foot">2025 revenue SAR 9.47 billion · Gross profit SAR 3.68 billion <span class="tag actual">Actual</span><br>Margin: Digital 47.1% · BPO 18.5% · Model Digital share 74.1–75.7% (band 73–76%) <span class="tag analytics">Analytics</span></p>
 <div style="padding:0 24px 24px"><button type="button" class="pillbtn" data-panel="margin">Margin + mix</button></div>
 </article>
 </section>
 </div></section>
 
 <section class="tile white" id="charts"><div class="wrap">
-<div class="sec-head reveal"><h2>Charts.</h2><p>2024A–2030E · Tap a bar or point.</p></div>
+<div class="sec-head reveal"><h2>Charts.</h2><p>2024A–2030E · Tap a bar or point.</p><p class="sec-guide"><b>How to read:</b> 2024–2025 happened. 2026–2030 is my model, labelled Analytics. Watch Digital share, margin, conversion and payables days together, not alone.</p></div>
 <section class="grid">
 <div class="card reveal"><h3>Revenue by segment</h3><p class="sub">2026E: annualised, 9M-anchored</p><div id="rev"></div>
 <div class="legend"><span><i class="dot" style="background:var(--s-digital)"></i>Digital Business</span><span><i class="dot" style="background:var(--s-bpo)"></i>BPO</span><span><i class="dot" style="background:var(--s-ps)"></i>Professional Services</span></div>
@@ -994,9 +1180,9 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 <button type="button" class="pillbtn detail-btn" data-panel="margin">Margin</button></div>
 <div class="card reveal"><h3>Cash conversion</h3><p class="sub">Derived · % net profit · 2026E: pay-down</p><div id="conv"></div>
 <button type="button" class="pillbtn detail-btn" data-panel="conversion">Conversion</button></div>
-<div class="card reveal"><h3>Payables days</h3><p class="sub">2025: SAR 3,482m · Base 115d · Envelope 105–125d</p><div id="pay"></div>
+<div class="card reveal"><h3>Payables days</h3><p class="sub">2025: SAR 3.48 billion · Base 115d · Envelope 105–125d</p><div id="pay"></div>
 <button type="button" class="pillbtn detail-btn" data-panel="working">Working capital</button></div>
-<div class="card reveal"><h3>Net cash &amp; special return</h3><p class="sub">Analytics · SAR m · Special return from 2029E · 2024A n/a</p><div id="cash"></div>
+<div class="card reveal"><h3>Net cash &amp; special return</h3><p class="sub">Analytics · SAR billion · Special return from 2029E · 2024A n/a</p><div id="cash"></div>
 <div class="legend"><span><i class="dot" style="background:var(--s-bpo)"></i>Net cash incl. Murabaha</span><span><i class="dot" style="background:var(--s-ps)"></i>Special return</span></div>
 <button type="button" class="pillbtn detail-btn" data-panel="capital">Capital return</button></div>
 </section>
@@ -1004,7 +1190,7 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 
 <section class="tile white" id="sensitivity"><div class="wrap">
 <div class="sec-head reveal"><h2>Sensitivity.</h2>
-<p><span class="tag derived">Derived</span> <span class="tag analytics">Analytics</span> Illustration only. Not a forecast. No valuation.</p></div>
+<p><span class="tag derived">Derived</span> <span class="tag analytics">Analytics</span> Illustration only. Not a forecast. No valuation.</p><p class="sec-guide"><b>Plain English:</b> move a slider and see how much the answer depends on that one assumption. Big movement = fragile conclusion. Small movement = safer.</p></div>
 <section class="sens-grid">
 <div class="card reveal sens-sliders">
 <div class="slider-row" style="padding:0"><label for="sensMix"><span>Digital mix shift, 2030E</span><span id="sensMixVal">0.0pt · 75.7%</span></label>
@@ -1020,11 +1206,11 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 <div class="card reveal">
 <div class="sens-out">
 <div class="sens-stat"><div class="v" id="sensMargin">41.3%</div><div class="k">2030E gross margin · Derived</div></div>
-<div class="sens-stat"><div class="v" id="sensConv">~113%</div><div class="k">Cash conversion · Derived</div></div>
-<div class="sens-stat"><div class="v" id="sensCash">SAR 0m</div><div class="k">2030E net-cash delta vs SAR 7,669m · Derived</div></div>
+<div class="sens-stat"><div class="v" id="sensConv">~113%</div><div class="k">Clean-year cash conversion · Analytics</div></div>
+<div class="sens-stat"><div class="v" id="sensCash">SAR 0</div><div class="k">2030E net-cash delta vs SAR 7.67 billion · Derived</div></div>
 </div>
-<h3 style="font-size:16px">Tornado · 2030E net-cash delta, SAR m</h3>
-<p class="sub">Each lever alone, vs base. Mix + BPO: 2027E–2030E gross-profit delta, after ~5% zakat. Payables: ~SAR 44m per day at 2030E scale.</p>
+<h3 style="font-size:16px">Tornado · 2030E net-cash delta, SAR billion</h3>
+<p class="sub">Each lever alone, vs base. Mix + BPO: 2027E–2030E gross-profit delta, after ~5% zakat. Payables: ~SAR 44 million per day at 2030E scale.</p>
 <div class="tornado" id="tornado"></div>
 </div>
 </section>
@@ -1032,7 +1218,7 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 
 <section class="tile grey" id="breaks"><div class="wrap">
 <div class="sec-head reveal"><h2>Breaks if:</h2>
-<p>Observable in filings, each period.</p></div>
+<p>Observable in filings, each period.</p><p class="sec-guide"><b>Plain English:</b> my verdict dies if these appear. Check them each reporting period before trusting the story again.</p></div>
 <section class="conditions">
 <button type="button" class="cond reveal" data-panel="margin"><b>Digital mix slips</b><p>−1pt mix ≈ −0.25pt gross margin. Derived.</p><span class="open-hint">Detail</span></button>
 <button type="button" class="cond reveal" data-panel="margin"><b>BPO margin relapses</b><p>Base 22% <span class="tag analytics">Analytics</span> · 2025 ~18.5% <span class="tag actual">Actual</span></p><span class="open-hint">Detail</span></button>
@@ -1041,13 +1227,13 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 </section>
 </div></section>
 
-<section class="tile white"><div class="wrap">
-<div class="sec-head reveal"><h2>Model + checks.</h2></div>
+<section class="tile white" id="model"><div class="wrap">
+<div class="sec-head reveal"><h2>Model + checks.</h2><p class="sec-guide"><b>For the sceptical reader:</b> every number, source and audit check. You do not need this section to understand Elm. You need it to trust, or challenge, me.</p></div>
 <details class="card reveal"><summary>Model table</summary><div class="tbl-wrap"><table id="tbl"></table></div>
 <p class="sub" style="margin-top:12px">elm-integrated-model-2026-12-16.xlsx · Model sheet, recalculated · 2024A–2025A Actual · 2026E–2030E Analytics · Shares/margins/growth/conversion Derived</p></details>
 
 <section class="card reveal" style="margin-top:16px"><h3>Checks</h3>
-<p class="sub" style="font-size:15px">Actuals: primary filings only · Audit <b>PASS 17 Dec 2026</b> · <b>95/95 checks</b> · Balance-sheet gap 0 · Payout 38%→45%→50% (2026E–2028E), cash test + SAR 2,000m floor <span class="tag analytics">Analytics</span> · Loans → 0 by 2030E</p>
+<p class="sub" style="font-size:15px">Actuals: primary filings only · Audit <b>PASS 17 Dec 2026</b> · <b>95/95 checks</b> · Balance-sheet gap 0 · Payout 38%→45%→50% (2026E–2028E), cash test + SAR 2 billion floor <span class="tag analytics">Analytics</span> · Loans → 0 by 2030E</p>
 <button type="button" class="pillbtn" data-panel="checks">Checks + audit</button>
 <button type="button" class="pillbtn" data-panel="sources">Sources</button></section>
 
@@ -1065,7 +1251,8 @@ background:radial-gradient(120% 90% at 50% 0%,rgba(76,201,204,.14),transparent 6
 <button class="t-missbtn" id="t-missbtn" onclick="Teach.reviewMisses()">Review misses</button>
 </div><div class="t-hudbar" role="progressbar" aria-label="Lessons practised" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="t-barwrap"><i id="t-barfill"></i></div></div>
 <header class="t-hero"><h1>Elm is a digital-services company. <span class="t-cont">Guess first, then see the number.</span></h1>
-<p>Predict · reveal · practise · Progress kept for this session only · Not investment advice.</p></header>
+<p>Predict · reveal · practise · Progress kept for this session only · Not investment advice.</p>
+<p class="t-orient"><b>How this works:</b> each lesson teaches one idea. First a plain-English primer. Then you guess the number, so the answer sticks. Then practise once. Wrong guesses are useful, review them at the end. 14 lessons, 7 topics: revenue, margin, payables, cash, capital return, checks, sources. No finance background needed.</p></header>
 <div class="t-band"><div class="t-wrap"><nav class="t-rail" id="t-rail" aria-label="Lessons"></nav><div id="t-main" tabindex="-1"></div></div></div>
 <div class="t-sr" aria-live="polite" id="t-live"></div>
 <div class="t-scrim" id="t-scrim"></div>
@@ -1138,7 +1325,7 @@ window.__bindTilt = function(){
   });
 };
 
-function fmt(v){ return v==null ? '—' : v.toLocaleString('en-US'); }
+function fmt(v){ return v==null ? '—' : (Math.abs(v)>=1000?(v/1000).toFixed(2)+' billion':v.toLocaleString('en-US')+' million'); }
 function tag(kind){ return '<span class="tag '+kind+'">'+kind.charAt(0).toUpperCase()+kind.slice(1)+'</span>'; }
 function bars(series, unit, cls){
   var vals = series.filter(function(v){return v!=null;});
@@ -1170,17 +1357,17 @@ function breakBox(text){ return '<div class="p-break filterable"><b>Breaks if</b
 var PANELS = {
 revenue:{title:'Revenue and segments', tags:['actual','analytics','derived'],
  verdict:'2025 underlying +13.1%. 2027E: first clean year.',
- card:{big:'12,166',unit:'SAR m · 2027E revenue, first clean year',desc:'Ex-Thiqah read.'},
+ card:{big:'SAR 12.17 billion',unit:' · 2027E revenue, first clean year',desc:'Ex-Thiqah read.'},
  body:function(){ return [
   sec('Figures', stats([
-    ['9,465','2025 revenue, SAR m '+tag('actual')],
-    ['7,407','2024 revenue, SAR m '+tag('actual')],
+    ['SAR 9.47 billion','2025 revenue '+tag('actual')],
+    ['SAR 7.41 billion','2024 revenue '+tag('actual')],
     ['+27.8%','2025 reported growth '+tag('derived')],
     ['13.1%','2025 underlying growth ex-Thiqah '+tag('derived')],
-    ['12,166','2027E revenue, SAR m · +11.9% derived '+tag('analytics')],
-    ['16,153','2030E revenue, SAR m '+tag('analytics')]])),
-  sec('Total revenue by year, SAR m', bars(D.total,'')),
-  sec('Segment detail, SAR m', pRows([
+    ['SAR 12.17 billion','2027E revenue · +11.9% derived '+tag('analytics')],
+    ['SAR 16.15 billion','2030E revenue '+tag('analytics')]])),
+  sec('Total revenue by year, SAR billion', bars(D.total,'')),
+  sec('Segment detail, SAR billion', pRows([
     ['Digital Business 2025A', fmt(D.digital[1])],['BPO 2025A', fmt(D.bpo[1])],
     ['Professional Services 2025A', fmt(D.ps[1])],
     ['Digital Business 2030E', fmt(D.digital[6])],['BPO 2030E', fmt(D.bpo[6])],
@@ -1203,8 +1390,8 @@ margin:{title:'Gross margin and mix', tags:['actual','derived','analytics'],
   sec('Figures', stats([
     ['47.1%','Digital gross margin, FY2025 '+tag('actual')],
     ['18.5%','BPO gross margin, FY2025 '+tag('actual')],
-    ['3,168','Digital gross profit 2025, SAR m '+tag('derived')],
-    ['473','BPO gross profit 2025, SAR m '+tag('derived')],
+    ['SAR 3.17 billion','Digital gross profit 2025 '+tag('derived')],
+    ['SAR 473 million','BPO gross profit 2025 '+tag('derived')],
     ['42.2%','Group gross margin, 9M 2026 reclassified '+tag('actual')],
     ['73–76%','Approved Digital share band '+tag('analytics')]])),
   sec('Digital share of revenue, %', bars(D.share,'%')),
@@ -1219,22 +1406,22 @@ margin:{title:'Gross margin and mix', tags:['actual','derived','analytics'],
  ].join(''); }},
 
 working:{title:'Working capital and payables', tags:['actual','derived','analytics'],
- verdict:'Dec 2025 gap: SAR 338m.',
- card:{big:'SAR 338m',unit:'Net working capital gap, Dec 2025',desc:'Waiting 5,227 · Held 4,889.'},
+ verdict:'Dec 2025 gap: SAR 338 million.',
+ card:{big:'SAR 338 million',unit:'Net working capital gap, Dec 2025',desc:'Waiting 5,227 · Held 4,889.'},
  body:function(){ return [
   sec('Figures', stats([
-    ['5,227','Waiting to come in, Dec 2025, SAR m '+tag('actual')],
-    ['4,889','Held before paying out, Dec 2025, SAR m '+tag('actual')],
-    ['3,482','Payables, Dec 2025, SAR m · 134 days '+tag('actual')],
-    ['1,407','Other held above payables, SAR m '+tag('derived')],
+    ['SAR 5.23 billion','Waiting to come in, Dec 2025 '+tag('actual')],
+    ['SAR 4.89 billion','Held before paying out, Dec 2025 '+tag('actual')],
+    ['SAR 3.48 billion','Payables, Dec 2025 · 134 days '+tag('actual')],
+    ['SAR 1.41 billion','Other held above payables '+tag('derived')],
     ['115 days','Model base payables days '+tag('analytics')],
     ['105–125','Approved payables-days envelope '+tag('analytics')]])),
   sec('Payables days by year', bars(D.pay,'d','blue')),
   sec('Exact balances', pRows([
     ['Payables, Dec 2025','SAR 3,481,748,449'],
     ['Payables, Sep 2026','SAR 3,039,245,263 · ~107 days'],
-    ['Due to government entities, Dec 2025','more than SAR 1.1bn'],
-    ['Gap as share of 2025 revenue','~3.6% of SAR 9,465m']])),
+    ['Due to government entities, Dec 2025','more than SAR 1.09 billion'],
+    ['Gap as share of 2025 revenue','~3.6% of SAR 9.46 billion']])),
   sec('Notes', evidence([
     'Government receivables + payables: both large. '+tag('actual'),
     'Credit-loss coverage ~17–18%. Watch: private receivables >1yr. '+tag('derived'),
@@ -1262,25 +1449,25 @@ conversion:{title:'Cash conversion', tags:['derived','analytics'],
  ].join(''); }},
 
 capital:{title:'Capital return and net cash', tags:['analytics','derived'],
- verdict:'Net cash returned, not held past SAR 8,000m.',
- card:{big:'7,669',unit:'SAR m · 2030E net cash incl. Murabaha',desc:'After special returns.'},
+ verdict:'Net cash returned, not held past SAR 8 billion.',
+ card:{big:'SAR 7.67 billion',unit:' · 2030E net cash incl. Murabaha',desc:'After special returns.'},
  body:function(){ return [
   sec('Figures', stats([
-    ['7,669','2030E net cash incl. Murabaha, SAR m '+tag('analytics')],
-    ['8,000','Killed accumulation limit, SAR m '+tag('analytics')],
+    ['SAR 7.67 billion','2030E net cash incl. Murabaha '+tag('analytics')],
+    ['SAR 8 billion','Killed accumulation limit '+tag('analytics')],
     ['38% → 50%','Payout path 2026E → 2028E '+tag('analytics')],
-    ['2,000','Liquidity floor, SAR m '+tag('analytics')],
-    ['539','2029E special return, SAR m '+tag('analytics')],
-    ['1,269','2030E special return, SAR m '+tag('analytics')]])),
-  sec('Net cash by year, SAR m', bars(D.cash,'','blue')),
+    ['SAR 2 billion','Liquidity floor '+tag('analytics')],
+    ['SAR 539 million','2029E special return '+tag('analytics')],
+    ['SAR 1.27 billion','2030E special return '+tag('analytics')]])),
+  sec('Net cash by year, SAR billion', bars(D.cash,'','blue')),
   sec('Return path', pRows([
     ['Payout 2026E / 2027E / 2028E','38% / 45% / 50%'],
-    ['Special return trigger','pre-special net cash above SAR 6,000m'],
+    ['Special return trigger','pre-special net cash above SAR 6 billion'],
     ['Special return 2029E / 2030E','539 / 1,269'],
     ['Loans','amortise to zero by 2030E'],
     ['2024A net cash','not in model (n/a)']])),
   sec('Notes', evidence([
-    'Payout: cash test + SAR 2,000m floor. '+tag('analytics'),
+    'Payout: cash test + SAR 2 billion floor. '+tag('analytics'),
     'Special return deducted once: cash + equity. '+tag('analytics'),
     'Murabaha income ≠ operating performance.'])),
   breakBox('Cash >8,000 unreturned, or floor/test bypassed.')
@@ -1304,11 +1491,11 @@ checks:{title:'Checks and audit', tags:['actual','analytics'],
     ['Cash conversion','105–120%'],
     ['Operating expenses','16.5–18.0% of revenue · model ~17.4%'],
     ['Zakat','4.5–6.0% of profit before zakat · model ~5.4%'],
-    ['Net cash limit','below SAR 8,000m']])),
+    ['Net cash limit','below SAR 8 billion']])),
   sec('Notes', evidence([
     'Drivers approved line by line.',
     'Share-based pay: recurring cost. Credit losses: not added back.',
-    'Excl. SAR 59.1m Sahel Al Madar gain (non-recurring). '+tag('actual'),
+    'Excl. SAR 59.1 million Sahel Al Madar gain (non-recurring). '+tag('actual'),
     'Zakat ~5.4% (not 2025 ~2.1%: prior-year reversal). '+tag('analytics')])),
   breakBox('Check fails, or driver exits envelope.')
  ].join(''); }},
@@ -1356,7 +1543,7 @@ function stacked(){var mob=window.innerWidth<620,w=mob?400:640,h=300,pad=mob?36:
 s+=shade(mode==="actual"?pad+8:pad+18+2*((w-pad-30)/7)-10,mode==="actual"?pad+18+1*((w-pad-30)/7)+bw+10:w-10,h,mode==="actual"?"ACTUALS":"ANALYTICS");
 Y.forEach(function(y,i){var x=pad+18+i*((w-pad-30)/7),base=h-28,on=inMode(i);
 [["digital","#00929A"],["bpo","#5B57B8"],["ps","#C27A12"]].forEach(function(k){var bh=(h-58)*D[k[0]][i]/max;base-=bh;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+base+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(on?k[1]:"#dde4ea")+'"><title>'+y+' '+k[0]+': SAR '+D[k[0]][i].toLocaleString()+'m</title></rect>'});
-if(on)s+='<text x="'+(x+bw/2)+'" y="'+(base-7)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#14202b">'+D.total[i].toLocaleString()+'</text>';
+if(on)s+='<text x="'+(x+bw/2)+'" y="'+(base-7)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#14202b">'+(D.total[i]/1000).toFixed(2)+'</text>';
 s+=yearLabel(x+bw/2,h,i)});
 return s+'</svg>'}
 function line(id,data,min,max,color,band,fmt){var w=window.innerWidth<620?400:560,h=260,pad=window.innerWidth<620?36:42,s='<svg viewBox="0 0 '+w+' '+h+'" role="img">';
@@ -1378,11 +1565,11 @@ if(pts.indexOf(' ')>-1)s+='<polyline class="linepath" points="'+pts+'" fill="non
 D[k[0]].forEach(function(v,i){var on=inMode(i);s+='<circle class="pt" style="animation-delay:'+(i*80)+'ms" cx="'+X(i)+'" cy="'+Yv(v)+'" r="'+(on?4.5:3)+'" fill="'+(on?"#fff":"#dde4ea")+'" stroke="'+(on?k[1]:"#c3ced7")+'" stroke-width="2.5"><title>'+Y[i]+' '+k[0]+': '+v.toFixed(1)+'%</title></circle>';if(on)s+='<text x="'+X(i)+'" y="'+(Yv(v)+(k[0]==="gross"?-10:18))+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+k[1]+'">'+v.toFixed(1)+'%</text>'})});
 Y.forEach(function(y,i){s+=yearLabel(X(i),h,i)});document.getElementById('margin').innerHTML=s+'</svg>'}
 function cashChart(){var mob=window.innerWidth<620,w=mob?400:560,h=260,pad=mob?36:44,max=8500,s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Net cash">';
-var y8=h-30-(h-58)*8000/max;s+='<line x1="'+pad+'" y1="'+y8+'" x2="'+(w-8)+'" y2="'+y8+'" stroke="#d64545" stroke-dasharray="5 4"/><text x="'+(pad+6)+'" y="'+(y8-6)+'" text-anchor="start" font-size="11" fill="#d64545">SAR 8,000m limit</text>';
+var y8=h-30-(h-58)*8000/max;s+='<line x1="'+pad+'" y1="'+y8+'" x2="'+(w-8)+'" y2="'+y8+'" stroke="#d64545" stroke-dasharray="5 4"/><text x="'+(pad+6)+'" y="'+(y8-6)+'" text-anchor="start" font-size="11" fill="#d64545">SAR 8 billion limit</text>';
 s+=shade(mode==="actual"?pad+4:pad+14+2*((w-pad-24)/7)-10,mode==="actual"?pad+14+1*((w-pad-24)/7)+bw0()+10:w-10,h,mode==="actual"?"ACTUALS":"ANALYTICS");
 function bw0(){return mob?30:44}
 Y.forEach(function(y,i){var x=pad+14+i*((w-pad-24)/7),bw=mob?30:44,on=inMode(i);
-if(D.cash[i]!=null){var bh=(h-58)*D.cash[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+(h-30-bh)+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+(on?"#5B57B8":"#dde4ea")+'"><title>'+y+' net cash: SAR '+D.cash[i].toLocaleString()+'m</title></rect>';if(on)s+='<text x="'+(x+bw/2)+'" y="'+(h-38-bh)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#33475a">'+D.cash[i].toLocaleString()+'</text>'}
+if(D.cash[i]!=null){var bh=(h-58)*D.cash[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+(h-30-bh)+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+(on?"#5B57B8":"#dde4ea")+'"><title>'+y+' net cash: SAR '+(D.cash[i]/1000).toFixed(2)+'m</title></rect>';if(on)s+='<text x="'+(x+bw/2)+'" y="'+(h-38-bh)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#33475a">'+(D.cash[i]/1000).toFixed(2)+'</text>'}
 if(D.cash[i]==null&&on){s+='<text x="'+(x+bw/2)+'" y="'+(h-40)+'" text-anchor="middle" font-size="10.5" fill="#8496a6">n/a</text>'}
 if(D.special[i]>0){var sh=(h-58)*D.special[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*70+120)+'ms" x="'+(x+bw+3)+'" y="'+(h-30-sh)+'" width="14" height="'+sh+'" rx="3" fill="'+(on?"#C27A12":"#dde4ea")+'"><title>'+y+' special return paid out: SAR '+D.special[i].toLocaleString()+'m</title></rect>';if(on)s+='<text x="'+(x+bw+10)+'" y="'+(h-38-sh)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#8a5a00">'+D.special[i].toLocaleString()+'</text>'}
 s+=yearLabel(x+bw/2,h,i)});
@@ -1394,17 +1581,17 @@ line('conv',D.conv,80,130,'#00929A',[105,120],function(v){return v.toFixed(0)+'%
 line('pay',D.pay,95,145,'#5B57B8',[105,125],function(v){return v+'d'});
 cashChart()}
 var KPIS={
-all:[["actual","Actual","9,465","2025 revenue, SAR m<br>2024: SAR 7,407m"],["analytics","Analytics","12,166","2027E revenue, SAR m<br>First clean year · +11.9% derived"],["derived","Derived","~113%","Clean-year cash conversion<br>Envelope 105–120%"],["analytics","Analytics","7,669","2030E net cash incl. Murabaha, SAR m<br>Below SAR 8,000m limit"]],
-actual:[["actual","Actual","9,465","2025 revenue, SAR m<br>Reported, audited"],["actual","Actual","7,407","2024 revenue, SAR m<br>2025 growth +27.8% derived"],["derived","Derived","71.1%","Digital share of 2025 revenue<br>~86.1% of gross profit"],["actual","Actual","134d","Payables days, Dec 2025<br>SAR 3,482m payables"]],
-forecast:[["analytics","Analytics","10,877","2026E revenue, SAR m<br>Annualisation year, 9M anchored"],["analytics","Analytics","12,166","2027E revenue, SAR m<br>First clean year · +11.9% derived"],["derived","Derived","~113%","Clean-year cash conversion<br>Envelope 105–120%"],["analytics","Analytics","7,669","2030E net cash incl. Murabaha, SAR m<br>Below SAR 8,000m limit"]]};
+all:[["actual","Actual","SAR 9.47 billion","2025 revenue<br>2024: SAR 7.41 billion"],["analytics","Analytics","SAR 12.17 billion","2027E revenue<br>First clean year · +11.9% derived"],["derived","Derived","~113%","Clean-year cash conversion<br>Envelope 105–120%"],["analytics","Analytics","SAR 7.67 billion","2030E net cash incl. Murabaha<br>Below SAR 8 billion limit"]],
+actual:[["actual","Actual","SAR 9.47 billion","2025 revenue<br>Reported, audited"],["actual","Actual","SAR 7.41 billion","2024 revenue<br>2025 growth +27.8% derived"],["derived","Derived","71.1%","Digital share of 2025 revenue<br>~86.1% of gross profit"],["actual","Actual","134d","Payables days, Dec 2025<br>SAR 3.48 billion payables"]],
+forecast:[["analytics","Analytics","SAR 10.88 billion","2026E revenue<br>Annualisation year, 9M anchored"],["analytics","Analytics","SAR 12.17 billion","2027E revenue<br>First clean year · +11.9% derived"],["derived","Derived","~113%","Clean-year cash conversion<br>Envelope 105–120%"],["analytics","Analytics","SAR 7.67 billion","2030E net cash incl. Murabaha<br>Below SAR 8 billion limit"]]};
 var BANNERS={
 all:"<b>2024A–2030E</b> · Actual + Analytics",
-actual:"<b>Actuals 2024A–2025A</b> · 9M 2026 anchors: Digital 74.1% · Gross margin 42.2% · Payables ~107d (SAR 3,039m, Sep 2026) · Conversion ~85%",
+actual:"<b>Actuals 2024A–2025A</b> · 9M 2026 anchors: Digital 74.1% · Gross margin 42.2% · Payables ~107d (SAR 3.04 billion, Sep 2026) · Conversion ~85%",
 forecast:"<b>Analytics 2026E–2030E</b> · Payables 115d · Conversion ~113%"};
 var KPI_PANEL={all:["revenue","revenue","conversion","capital"],actual:["revenue","revenue","margin","working"],forecast:["revenue","revenue","conversion","capital"]};
 function renderKpis(){document.getElementById('kpis').innerHTML=KPIS[mode].map(function(k,i){return '<article class="card kpi tilt" tabindex="0" role="button" data-panel="'+KPI_PANEL[mode][i]+'" aria-label="Detail panel"><span class="tag '+k[0]+'">'+k[1]+'</span><div class="n"><span class="count" data-val="'+k[2]+'">'+k[2]+'</span></div><div class="l">'+k[3]+'</div><span class="open-hint">Detail</span></article>'}).join('');if(window.__bindTilt)window.__bindTilt();if(window.__countUp)window.__countUp()}
-var rows=[["Digital revenue",D.digital],["BPO revenue",D.bpo],["Professional Services",D.ps],["Total revenue",D.total],["Digital share %",D.share],["Gross margin %",D.gross],["Operating margin %",D.oper],["Cash conversion %",D.conv],["Payables days",D.pay],["Net cash SAR m",D.cash],["Special return SAR m",D.special]];
-function renderTable(){document.getElementById('tbl').innerHTML='<tr><th>Item</th>'+Y.map(function(y,i){return '<th class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'">'+y+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v,i){return '<td class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'" style="'+(inMode(i)?"":"color:#c3ced7")+'">'+(v==null?'—':v.toLocaleString())+'</td>'}).join('')+'</tr>'}).join('')}
+var rows=[["Digital revenue",D.digital],["BPO revenue",D.bpo],["Professional Services",D.ps],["Total revenue",D.total],["Digital share %",D.share],["Gross margin %",D.gross],["Operating margin %",D.oper],["Cash conversion %",D.conv],["Payables days",D.pay],["Net cash SAR billion",D.cash],["Special return SAR billion",D.special]];
+function renderTable(){document.getElementById('tbl').innerHTML='<tr><th>Item</th>'+Y.map(function(y,i){return '<th class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'">'+y+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v,i){return '<td class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'" style="'+(inMode(i)?"":"color:#c3ced7")+'">'+(v==null?'—':(Math.abs(v)>=1000?(v/1000).toFixed(2):v.toLocaleString()))+'</td>'}).join('')+'</tr>'}).join('')}
 function setMode(m){mode=m;document.body.dataset.mode=m;
 document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('on',x.dataset.mode===m)});
 document.getElementById('modeBanner').innerHTML=BANNERS[m];
@@ -1536,28 +1723,28 @@ var payScene=makeScene('scenePay',function(id){inspectPay(id)});
 function payBlocks(){
   var pay=payAmount(payDays),sc=1/1400;
   return [
-    {id:'waiting',label:'Waiting to come in',value:'SAR 5,227m',color:0x3d7dc4,css:'#8fc1f5',x:-2.3,z:0,w:2.1,d:2.1,h:PAY.waiting*sc,y0:0},
-    {id:'payables',label:'Payables',value:'SAR '+pay.toLocaleString()+'m',color:0x0e9f76,css:'#2fd39b',x:2.3,z:0,w:2.1,d:2.1,h:pay*sc,y0:0},
-    {id:'other',label:'Other held',value:'SAR 1,407m',color:0xf0a832,css:'#ffc65c',x:2.3,z:0,w:2.1,d:2.1,h:PAY.other*sc,y0:pay*sc}
+    {id:'waiting',label:'Waiting to come in',value:'SAR 5.23 billion',color:0x3d7dc4,css:'#8fc1f5',x:-2.3,z:0,w:2.1,d:2.1,h:PAY.waiting*sc,y0:0},
+    {id:'payables',label:'Payables',value:'SAR '+pay.toLocaleString()+' million',color:0x0e9f76,css:'#2fd39b',x:2.3,z:0,w:2.1,d:2.1,h:pay*sc,y0:0},
+    {id:'other',label:'Other held',value:'SAR 1.41 billion',color:0xf0a832,css:'#ffc65c',x:2.3,z:0,w:2.1,d:2.1,h:PAY.other*sc,y0:pay*sc}
   ];
 }
 function inspectPay(id){
   var pay=payAmount(payDays),gap=PAY.waiting-(pay+PAY.other),el=document.getElementById('payInspect');
   markChips('payChips',id);
-  if(id==='waiting')el.innerHTML='<b>Waiting to come in — SAR 5,227m</b> <span class="tag actual">Actual</span>';
-  else if(id==='payables')el.innerHTML='<b>Payables — SAR '+pay.toLocaleString()+'m at '+payDays+' days</b> '+(payDays===134?'<span class="tag actual">Actual</span>':'<span class="tag derived">Derived illustration</span>')+'<br>Dec 2025: SAR 3,481,748,449 (government >SAR 1.1bn) · Sep 2026: SAR 3,039,245,263, ~107d · Base 115d, envelope 105–125';
-  else el.innerHTML='<b>Other held — SAR 1,407m</b> <span class="tag derived">Derived</span><br>Held total: SAR '+(pay+PAY.other).toLocaleString()+'m. Gap to the waiting pile: <b>SAR '+gap.toLocaleString()+'m</b>'+(payDays===134?' · ~3.6% of 2025 revenue.':'.');
+  if(id==='waiting')el.innerHTML='<b>Waiting to come in — SAR 5.23 billion</b> <span class="tag actual">Actual</span>';
+  else if(id==='payables')el.innerHTML='<b>Payables — SAR '+pay.toLocaleString()+'m at '+payDays+' days</b> '+(payDays===134?'<span class="tag actual">Actual</span>':'<span class="tag derived">Derived illustration</span>')+'<br>Dec 2025: SAR 3,481,748,449 (government >SAR 1.09 billion) · Sep 2026: SAR 3,039,245,263, ~107d · Base 115d, envelope 105–125';
+  else el.innerHTML='<b>Other held — SAR 1.41 billion</b> <span class="tag derived">Derived</span><br>Held total: SAR '+(pay+PAY.other).toLocaleString()+'m. Gap to the waiting pile: <b>SAR '+gap.toLocaleString()+'m</b>'+(payDays===134?' · ~3.6% of 2025 revenue.':'.');
 }
 function renderPay(keepInspect){
   var pay=payAmount(payDays),gap=PAY.waiting-(pay+PAY.other);
   payScene.setBlocks(payBlocks());
-  document.getElementById('payPill').textContent=payDays===134?'Dec 2025 actual · gap SAR 338m':payDays===115?'Model base · 115 days · Analytics':'Scenario · '+payDays+' days · Derived';
+  document.getElementById('payPill').textContent=payDays===134?'Dec 2025 actual · gap SAR 338 million':payDays===115?'Model base · 115 days · Analytics':'Scenario · '+payDays+' days · Derived';
   document.getElementById('payConv').textContent='Conversion ~'+payConv(payDays)+'% at '+payDays+'d';
-  document.getElementById('payDaysVal').textContent=payDays+' days'+(payDays===134?' · Dec 2025 actual':payDays===115?' · model base (Analytics)':' · gap SAR '+gap.toLocaleString()+'m');
+  document.getElementById('payDaysVal').textContent=payDays+' days'+(payDays===134?' · Dec 2025 actual':payDays===115?' · model base (Analytics)':' · gap SAR '+gap.toLocaleString()+' million');
   chips('payChips',[
-    {id:'waiting',text:'Waiting · SAR 5,227m'},
-    {id:'payables',text:'Payables · SAR '+pay.toLocaleString()+'m'},
-    {id:'other',text:'Other held · SAR 1,407m'}
+    {id:'waiting',text:'Waiting · SAR 5.23 billion'},
+    {id:'payables',text:'Payables · SAR '+pay.toLocaleString()+' million'},
+    {id:'other',text:'Other held · SAR 1.41 billion'}
   ],function(id){payScene.highlight(id);inspectPay(id)});
   if(!keepInspect)inspectPay('payables');else markChips('payChips','payables');
   payScene.highlight('payables');
@@ -1573,34 +1760,34 @@ function digBlocks(){
   if(digMode==='actual'){
     var sc=1/1800;
     return [
-      {id:'digRev',label:'Digital revenue',value:'SAR 6,725m',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:-1.55,w:1.9,d:1.7,h:Math.max(0.18,6725*sc),y0:0},
-      {id:'bpoRev',label:'BPO revenue',value:'SAR 2,558m',color:0xf0a832,css:'#ffc65c',x:0,z:-1.55,w:1.9,d:1.7,h:2558*sc,y0:0},
-      {id:'psRev',label:'Prof. Services rev',value:'SAR 182m',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:-1.55,w:1.9,d:1.7,h:Math.max(0.18,182*sc),y0:0},
-      {id:'digGP',label:'Digital profit',value:'SAR 3,168m',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:1.55,w:1.9,d:1.7,h:3168*sc,y0:0},
-      {id:'bpoGP',label:'BPO profit',value:'SAR 473m',color:0xf0a832,css:'#ffc65c',x:0,z:1.55,w:1.9,d:1.7,h:Math.max(0.18,473*sc),y0:0},
-      {id:'psGP',label:'Prof. Services profit',value:'SAR 37m',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:1.55,w:1.9,d:1.7,h:0.18,y0:0}
+      {id:'digRev',label:'Digital revenue',value:'SAR 6.72 billion',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:-1.55,w:1.9,d:1.7,h:Math.max(0.18,6725*sc),y0:0},
+      {id:'bpoRev',label:'BPO revenue',value:'SAR 2.56 billion',color:0xf0a832,css:'#ffc65c',x:0,z:-1.55,w:1.9,d:1.7,h:2558*sc,y0:0},
+      {id:'psRev',label:'Prof. Services rev',value:'SAR 182 million',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:-1.55,w:1.9,d:1.7,h:Math.max(0.18,182*sc),y0:0},
+      {id:'digGP',label:'Digital profit',value:'SAR 3.17 billion',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:1.55,w:1.9,d:1.7,h:3168*sc,y0:0},
+      {id:'bpoGP',label:'BPO profit',value:'SAR 473 million',color:0xf0a832,css:'#ffc65c',x:0,z:1.55,w:1.9,d:1.7,h:Math.max(0.18,473*sc),y0:0},
+      {id:'psGP',label:'Prof. Services profit',value:'SAR 37 million',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:1.55,w:1.9,d:1.7,h:0.18,y0:0}
     ];
   }
   var sc2=1/3300;
   return [
-    {id:'digRev',label:'Digital 2025',value:'SAR 6,725m',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:-1.55,w:1.9,d:1.7,h:6725*sc2,y0:0},
-    {id:'bpoRev',label:'BPO 2025',value:'SAR 2,558m',color:0xf0a832,css:'#ffc65c',x:0,z:-1.55,w:1.9,d:1.7,h:2558*sc2,y0:0},
-    {id:'psRev',label:'Prof. Svcs 2025',value:'SAR 182m',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:-1.55,w:1.9,d:1.7,h:Math.max(0.18,182*sc2),y0:0},
-    {id:'dig30',label:'Digital 2030E',value:'SAR 12,233m',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:1.55,w:1.9,d:1.7,h:12233*sc2,y0:0},
-    {id:'bpo30',label:'BPO 2030E',value:'SAR 3,616m',color:0xf0a832,css:'#ffc65c',x:0,z:1.55,w:1.9,d:1.7,h:3616*sc2,y0:0},
-    {id:'ps30',label:'Prof. Svcs 2030E',value:'SAR 303m',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:1.55,w:1.9,d:1.7,h:Math.max(0.18,303*sc2),y0:0}
+    {id:'digRev',label:'Digital 2025',value:'SAR 6.72 billion',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:-1.55,w:1.9,d:1.7,h:6725*sc2,y0:0},
+    {id:'bpoRev',label:'BPO 2025',value:'SAR 2.56 billion',color:0xf0a832,css:'#ffc65c',x:0,z:-1.55,w:1.9,d:1.7,h:2558*sc2,y0:0},
+    {id:'psRev',label:'Prof. Svcs 2025',value:'SAR 182 million',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:-1.55,w:1.9,d:1.7,h:Math.max(0.18,182*sc2),y0:0},
+    {id:'dig30',label:'Digital 2030E',value:'SAR 12.23 billion',color:0x0e9f76,css:'#2fd39b',x:-2.5,z:1.55,w:1.9,d:1.7,h:12233*sc2,y0:0},
+    {id:'bpo30',label:'BPO 2030E',value:'SAR 3.62 billion',color:0xf0a832,css:'#ffc65c',x:0,z:1.55,w:1.9,d:1.7,h:3616*sc2,y0:0},
+    {id:'ps30',label:'Prof. Svcs 2030E',value:'SAR 303 million',color:0x3d7dc4,css:'#8fc1f5',x:2.5,z:1.55,w:1.9,d:1.7,h:Math.max(0.18,303*sc2),y0:0}
   ];
 }
 var DIG_TEXT={
-  digRev:'<b>Digital revenue — SAR 6,725m, 71.1% of 2025 revenue</b> <span class="tag actual">Actual</span><br>Margin 47.1% (FY2025) · ~48.7% (9M 2026)',
-  bpoRev:'<b>BPO revenue — SAR 2,558m, 27.0% of 2025 revenue</b> <span class="tag actual">Actual</span><br>Margin 18.5% (FY2025) · ~23.5% (9M 2026) · Base 22% <span class="tag analytics">Analytics</span>.',
-  psRev:'<b>Professional Services revenue — SAR 182m, 1.9%</b> <span class="tag actual">Actual</span><br>Margin 20.3% (FY2025)',
-  digGP:'<b>Digital gross profit — SAR 3,168m, ~86.1% of group gross profit</b> <span class="tag derived">Derived</span><br>−1pt mix ≈ −0.25pt gross margin.',
-  bpoGP:'<b>BPO gross profit — SAR 473m, ~12.9% of group gross profit</b> <span class="tag derived">Derived</span>',
-  psGP:'<b>Professional Services gross profit — SAR 37m, ~1.0%</b> <span class="tag derived">Derived</span><br>Group gross profit: SAR 3,678m',
-  dig30:'<b>Digital revenue 2030E — SAR 12,233m, 75.7% of revenue</b> <span class="tag analytics">Analytics</span><br>Range 74.1–75.7% · Band 73–76% · >76%: needs evidence',
-  bpo30:'<b>BPO revenue 2030E — SAR 3,616m</b> <span class="tag analytics">Analytics</span>',
-  ps30:'<b>Professional Services revenue 2030E — SAR 303m</b> <span class="tag analytics">Analytics</span>'
+  digRev:'<b>Digital revenue — SAR 6.72 billion, 71.1% of 2025 revenue</b> <span class="tag actual">Actual</span><br>Margin 47.1% (FY2025) · ~48.7% (9M 2026)',
+  bpoRev:'<b>BPO revenue — SAR 2.56 billion, 27.0% of 2025 revenue</b> <span class="tag actual">Actual</span><br>Margin 18.5% (FY2025) · ~23.5% (9M 2026) · Base 22% <span class="tag analytics">Analytics</span>.',
+  psRev:'<b>Professional Services revenue — SAR 182 million, 1.9%</b> <span class="tag actual">Actual</span><br>Margin 20.3% (FY2025)',
+  digGP:'<b>Digital gross profit — SAR 3.17 billion, ~86.1% of group gross profit</b> <span class="tag derived">Derived</span><br>−1pt mix ≈ −0.25pt gross margin.',
+  bpoGP:'<b>BPO gross profit — SAR 473 million, ~12.9% of group gross profit</b> <span class="tag derived">Derived</span>',
+  psGP:'<b>Professional Services gross profit — SAR 37 million, ~1.0%</b> <span class="tag derived">Derived</span><br>Group gross profit: SAR 3.68 billion',
+  dig30:'<b>Digital revenue 2030E — SAR 12.23 billion, 75.7% of revenue</b> <span class="tag analytics">Analytics</span><br>Range 74.1–75.7% · Band 73–76% · >76%: needs evidence',
+  bpo30:'<b>BPO revenue 2030E — SAR 3.62 billion</b> <span class="tag analytics">Analytics</span>',
+  ps30:'<b>Professional Services revenue 2030E — SAR 303 million</b> <span class="tag analytics">Analytics</span>'
 };
 function inspectDig(id){
   markChips('digChips',id);
@@ -1959,13 +2146,13 @@ window.__sceneSync=function(m){
 var sel=1, RED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var KIND=function(i){return i<=1?'Actual':'Analytics'};
 var VERDICT=[
- '<b>2024A.</b> Revenue SAR 7,407m. Digital 73.8%. Pre-Thiqah. No valuation.',
+ '<b>2024A.</b> Revenue SAR 7.41 billion. Digital 73.8%. Pre-Thiqah. No valuation.',
  '<b>Durable, low-double-digit</b> base case. Depends on: Digital mix, payables days. No valuation.',
  '<b>2026E.</b> Annualisation year. Conversion 92.3%: pay-down. No valuation.',
- '<b>2027E.</b> First clean year. Revenue SAR 12,166m, +11.9% derived. No valuation.',
+ '<b>2027E.</b> First clean year. Revenue SAR 12.17 billion, +11.9% derived. No valuation.',
  '<b>2028E.</b> Payout 50%. Conversion ~113%. No valuation.',
- '<b>2029E.</b> Special return SAR 539m. Net cash SAR 6,939m. No valuation.',
- '<b>2030E.</b> Net cash SAR 7,669m after SAR 1,269m special return. No valuation.'];
+ '<b>2029E.</b> Special return SAR 539 million. Net cash SAR 6.94 billion. No valuation.',
+ '<b>2030E.</b> Net cash SAR 7.67 billion after SAR 1.27 billion special return. No valuation.'];
 function spark(data,idx,w,h){
   var vals=data.filter(function(v){return v!=null}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
   min-=pad;max+=pad;
@@ -1978,11 +2165,11 @@ function spark(data,idx,w,h){
 window.renderKpis=function(){
   var i=sel, rev=D.total[i], cash=D.cash[i], conv=D.conv[i];
   var k=[
-   [i<=1?'actual':'analytics',KIND(i),rev.toLocaleString(),Y[i]+' revenue, SAR m<br>Digital '+D.digital[i].toLocaleString()+' · BPO '+D.bpo[i].toLocaleString(),'revenue',spark(D.total,i,280,56)],
+   [i<=1?'actual':'analytics',KIND(i),(rev/1000).toFixed(2),Y[i]+' revenue, SAR billion<br>Digital SAR '+(D.digital[i]/1000).toFixed(2)+' billion · BPO SAR '+(D.bpo[i]/1000).toFixed(2)+' billion','revenue',spark(D.total,i,280,56)],
    ['derived','Derived',D.share[i].toFixed(1)+'%',Y[i]+' Digital share of revenue<br>Band 73–76% · Analytics','margin',spark(D.share,i,280,56)],
    ['derived','Derived',D.gross[i].toFixed(1)+'%',Y[i]+' gross margin<br>Operating '+D.oper[i].toFixed(1)+'%','margin',''],
    cash==null?['derived','Derived','—',Y[i]+' net cash n/a in model<br>Payables '+(D.pay[i]?D.pay[i]+'d':'n/a'),'capital','']:
-     [i<=1?'actual':'analytics',KIND(i),cash.toLocaleString(),Y[i]+' net cash incl. Murabaha, SAR m<br>'+(conv?'Conversion '+conv.toFixed(1)+'% derived':'Below SAR 8,000m limit'),'capital','']
+     [i<=1?'actual':'analytics',KIND(i),(cash/1000).toFixed(2),Y[i]+' net cash incl. Murabaha, SAR billion<br>'+(conv?'Conversion '+conv.toFixed(1)+'% derived':'Below SAR 8 billion limit'),'capital','']
   ];
   document.getElementById('kpis').innerHTML=k.map(function(x){
     return '<article class="card kpi tilt" tabindex="0" role="button" data-panel="'+x[4]+'" aria-label="Detail panel"><span class="tag '+x[0]+'">'+x[1]+'</span><div class="n"><span class="count" data-val="'+x[2]+'">'+x[2]+'</span></div><div class="l">'+x[3]+'</div>'+x[5]+'<span class="open-hint">Detail</span></article>';
@@ -2141,7 +2328,7 @@ ticks.innerHTML=Y.map(function(y,i){return '<button type="button" data-y="'+i+'"
 var tickBtns=Array.prototype.slice.call(ticks.querySelectorAll('button'));
 tickBtns.forEach(function(b){b.onclick=function(){setYear(+b.dataset.y);};});
 function banner(i){
-  return '<b><span class="b-y">'+Y[i]+' · '+KIND(i)+'</span></b> · Revenue SAR <span class="b-rev">'+D.total[i].toLocaleString()+'</span>m · Digital <span class="b-share">'+D.share[i].toFixed(1)+'</span>% · Gross <span class="b-gross">'+D.gross[i].toFixed(1)+'</span>%'+
+  return '<b><span class="b-y">'+Y[i]+' · '+KIND(i)+'</span></b> · Revenue SAR <span class="b-rev">'+(D.total[i]/1000).toFixed(2)+'</span>m · Digital <span class="b-share">'+D.share[i].toFixed(1)+'</span>% · Gross <span class="b-gross">'+D.gross[i].toFixed(1)+'</span>%'+
    '<span class="b-extra">'+(D.conv[i]?' · Conversion '+D.conv[i].toFixed(1)+'%':'')+(D.pay[i]?' · Payables '+D.pay[i]+'d':'')+'</span>'+
    '<br><span class="b-src" style="opacity:.85">'+(i<=1?'Source: Elm primary filings.':'Analytics inside approved envelopes. Not a forecast of record.')+'</span>';
 }
@@ -2205,7 +2392,7 @@ function lerpArr(arr,pos){
   if(arr[a]==null||arr[b]==null)return null;
   return arr[a]+(arr[b]-arr[a])*t;
 }
-function fmtInt(v){return v==null?'—':Math.round(v).toLocaleString();}
+function fmtInt(v){return v==null?'—':(Math.abs(v)>=1000?(v/1000).toFixed(2):Math.round(v).toLocaleString());}
 function fmt1(v){return v==null?'—':v.toFixed(1);}
 var curPos=1,lastNearest=-1,dragging=false,moving=false,trackW=0,animId=0;
 function measureTrack(){trackW=scrub.clientWidth||trackW;}
@@ -2219,7 +2406,7 @@ function updateNearest(n){
   dots.forEach(function(d,j){d.classList.toggle('on',j===n);});
   var vp=document.getElementById('verdictText');if(vp)vp.innerHTML=VERDICT[n];
   var heroLabels=['Digital share '+Y[n]+' · Derived','Gross margin '+Y[n]+' · Derived',
-    'Net cash SAR m '+Y[n]+' · '+KIND(n)];
+    'Net cash SAR billion '+Y[n]+' · '+KIND(n)];
   var heroPanels=['margin','margin','capital'];
   heroEls.forEach(function(h,j){if(h.l)h.l.textContent=heroLabels[j];
     h.btn.setAttribute('data-panel',heroPanels[j]);});
@@ -2230,9 +2417,9 @@ function updateNearest(n){
     bannerEls.src.textContent=n<=1?'Source: Elm primary filings.':
       'Analytics inside approved envelopes. Not a forecast of record.';
   }
-  var firstLines=[Y[n]+' revenue, SAR m',Y[n]+' Digital share of revenue',
+  var firstLines=[Y[n]+' revenue, SAR billion',Y[n]+' Digital share of revenue',
     Y[n]+' gross margin',D.cash[n]==null?Y[n]+' net cash n/a in model':
-    Y[n]+' net cash incl. Murabaha, SAR m'];
+    Y[n]+' net cash incl. Murabaha, SAR billion'];
   kpiEls.forEach(function(k,j){
     if(k.label&&k.label.childNodes[0])k.label.childNodes[0].nodeValue=firstLines[j];
     if((j===0||j===3)&&k.tag){k.tag.textContent=KIND(n);
@@ -2260,7 +2447,7 @@ function renderPos(pos){
   /* tweened numbers: text only, no re-render */
   var rev=lerpArr(D.total,eff),share=lerpArr(D.share,eff),gross=lerpArr(D.gross,eff);
   var cash=lerpArr(D.cash,eff);if(cash==null)cash=D.cash[nearest];
-  document.getElementById('scrubRev').textContent='SAR '+fmtInt(rev)+'m';
+  document.getElementById('scrubRev').textContent='SAR '+fmtInt(rev)+' billion';
   document.getElementById('scrubShare').textContent=fmt1(share)+'%';
   if(heroEls.length===3){
     heroEls[0].n.textContent=fmt1(share)+'%';
@@ -2287,13 +2474,13 @@ function renderPos(pos){
       l3.childNodes[2].nodeValue=D.cash[nearest]==null?
         'Payables '+(D.pay[nearest]?D.pay[nearest]+'d':'n/a'):
         (conv!=null?'Conversion '+conv.toFixed(1)+'% derived':
-         (pay!=null?'Payables '+Math.round(pay)+'d':'Below SAR 8,000m limit'));
+         (pay!=null?'Payables '+Math.round(pay)+'d':'Below SAR 8 billion limit'));
     }
   }
   var digPill=document.getElementById('digPill'),digShare=document.getElementById('digShare'),
       payPill=document.getElementById('payPill');
   if(digPill)digPill.textContent=Y[nearest]+' · Digital '+fmtInt(lerpArr(D.digital,eff))+
-    ' of '+fmtInt(rev)+' SAR m';
+    ' billion of SAR '+fmtInt(rev)+' billion';
   if(digShare)digShare.textContent='Digital '+fmt1(share)+'% of revenue · '+Y[nearest];
   var payV=lerpArr(D.pay,eff);
   if(payPill&&payV!=null)payPill.textContent=Y[nearest]+' · payables '+
@@ -2336,14 +2523,14 @@ function settleYear(i,keepMode){
   suppressAnim=false;
   var payPill=document.getElementById('payPill'),digPill=document.getElementById('digPill'),digShare=document.getElementById('digShare');
   if(payPill&&D.pay[sel])payPill.textContent=Y[sel]+' · payables '+D.pay[sel]+'d · '+KIND(sel);
-  if(digPill)digPill.textContent=Y[sel]+' · Digital '+D.digital[sel].toLocaleString()+' of '+D.total[sel].toLocaleString()+' SAR m';
+  if(digPill)digPill.textContent=Y[sel]+' · Digital SAR '+(D.digital[sel]/1000).toFixed(2)+' billion of SAR '+(D.total[sel]/1000).toFixed(2)+' billion';
   if(digShare)digShare.textContent='Digital '+D.share[sel].toFixed(1)+'% of revenue · '+Y[sel];
   var ps=document.getElementById('payDays');
   if(ps&&D.pay[sel]&&+ps.value!==D.pay[sel]){ps.value=D.pay[sel];ps.dispatchEvent(new Event('input',{bubbles:true}));
     if(payPill)payPill.textContent=Y[sel]+' · payables '+D.pay[sel]+'d · '+KIND(sel);}
   var digBtn=document.getElementById(sel<=1?'digActualBtn':'digForecastBtn');
   if(digBtn&&!digBtn.classList.contains('on'))digBtn.click();
-  if(digPill)digPill.textContent=Y[sel]+' · Digital '+D.digital[sel].toLocaleString()+' of '+D.total[sel].toLocaleString()+' SAR m';
+  if(digPill)digPill.textContent=Y[sel]+' · Digital SAR '+(D.digital[sel]/1000).toFixed(2)+' billion of SAR '+(D.total[sel]/1000).toFixed(2)+' billion';
   if(digShare)digShare.textContent='Digital '+D.share[sel].toFixed(1)+'% of revenue · '+Y[sel];
   cacheHeroBanner();cacheSparks();lastNearest=-1;
   renderPos(sel);
@@ -2501,7 +2688,7 @@ function sensCalc(){
     var on=+t.textContent===pay; t.outerHTML=on?'<b>'+t.textContent+'</b>':'<span>'+t.textContent+'</span>';});
   document.getElementById('sensMargin').textContent=margin.toFixed(1)+'%';
   document.getElementById('sensConv').textContent='~'+Math.round(conv)+'%';
-  document.getElementById('sensCash').textContent=(total<0?'−SAR ':'+SAR ')+Math.abs(Math.round(total)).toLocaleString()+'m';
+  document.getElementById('sensCash').textContent=(total<0?'−SAR ':'+SAR ')+Math.abs(Math.round(total)).toLocaleString()+' million';
   var levers=[['Digital mix',mixCash],['Payables days',payCash],['BPO margin',bpoCash]]
     .sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1]);});
   var max=Math.max(200,Math.max.apply(null,levers.map(function(l){return Math.abs(l[1]);})));
@@ -2557,17 +2744,17 @@ window.Teach=(function(){
 
 var L=[
 {t:"What Elm actually does",s:"The business in one line",v:"share",hook:"Plain words first. Guess Elm's main engine. Wrong costs nothing unless you bet Sure.",q:"Predict: where does most of Elm's money come from?",o:["Selling phones and hardware","Digital services, mostly government-linked","Oil and petrochemicals"],a:1,w:["No hardware engine. Elm sells services, not devices.","","No. Nothing to do with oil. Elm is digital services."],r:["Digital Business was <b>74.1%</b> of revenue in 9M 2026. <span class='t-tag t-actual'>Actual</span>","Elm is mainly a digital-services company."],g:[["Digital Business","Online platforms and digital services. The core engine."],["9M 2026","First nine months of 2026."]],p:{type:"q",q:"Practise: Digital is 74% of sales. Elm's fate mostly depends on…",o:["Digital demand holding up","Phone prices","Oil price"],a:0,why:"Right. One engine carries the company. That is concentration, lesson 4.",pw:["","No phones in the model. The engine is Digital.","No oil exposure. Watch Digital demand."]}},
-{t:"Thiqah: bought vs earned growth",s:"The 27.8% trap",v:"waterfall",hook:"Elm consolidated Thiqah on 30 April 2025. Consolidate = add another company's sales into your own. Headline growth mixes two things.",q:"Predict: revenue grew 27.8% in 2025 (SAR 7,407m → 9,465m). Underlying growth, excluding Thiqah?",o:["Also 27.8%","About 13.1%","About 3%"],a:1,w:["That is the headline. It includes bought Thiqah sales.","","Too low. Underlying growth was still double-digit."],r:["Thiqah added <b>SAR 1,088m</b> of the SAR 2,058m increase. <span class='t-tag t-derived'>Derived</span>","Underlying: <b>13.1%</b>. Strong, just not 27.8%.","Rule: after an acquisition, split bought growth from earned growth."],g:[["Underlying","Growth excluding the acquired company. Like-for-like trend."],["Stub","Thiqah counted only from 30 April 2025. Part-year."]],p:{type:"q",q:"Practise: Q3 2026 grew 10.1%, Thiqah in both periods. Why cleanest?",o:["It is biggest","Same companies both sides = like-for-like","Quarters are cleaner"],a:1,why:"Exactly. Same perimeter both sides = honest comparison.",pw:["Size is not the point. Same perimeter is.","","Quarters are not cleaner. Same companies both sides is."]}},
-{t:"Three segments, three jobs",s:"Digital · BPO · Professional Services",v:"segments",hook:"Segment = a slice reported separately. Elm has three. They are not equal.",q:"Predict: which slice is tiny, under 2% of sales?",o:["Digital Business","Business Process Outsourcing (BPO)","Professional Services"],a:2,w:["Digital is the giant, ~71% of 2025 sales.","BPO is the second slice, roughly a quarter of sales.",""],r:["Professional Services: <b>SAR 182m, 1.9%</b> of 2025 sales. <span class='t-tag t-actual'>Actual</span>","BPO = running processes for clients. People-heavy, lower margin.","Digital = platforms. Scalable, higher margin."],g:[["BPO","Business Process Outsourcing: doing a client's back-office work."],["Gross profit","Sales minus direct cost of delivering them."]],p:{type:"q",q:"Practise: Digital ~71% of 2025 sales, ~86% of gross profit. Digital is…",o:["Less profitable per riyal","Much more profitable per riyal","The same"],a:1,why:"Yes. Far more profit per riyal. Mix matters next.",pw:["Reverse: 71% of sales making 86% of profit means more per riyal.","","Not the same. Profit share beats sales share."]}},
+{t:"Thiqah: bought vs earned growth",s:"The 27.8% trap",v:"waterfall",hook:"Elm consolidated Thiqah on 30 April 2025. Consolidate = add another company's sales into your own. Headline growth mixes two things.",q:"Predict: revenue grew 27.8% in 2025 (SAR 7.41 billion → SAR 9.47 billion). Underlying growth, excluding Thiqah?",o:["Also 27.8%","About 13.1%","About 3%"],a:1,w:["That is the headline. It includes bought Thiqah sales.","","Too low. Underlying growth was still double-digit."],r:["Thiqah added <b>SAR 1.09 billion</b> of the SAR 2.06 billion increase. <span class='t-tag t-derived'>Derived</span>","Underlying: <b>13.1%</b>. Strong, just not 27.8%.","Rule: after an acquisition, split bought growth from earned growth."],g:[["Underlying","Growth excluding the acquired company. Like-for-like trend."],["Stub","Thiqah counted only from 30 April 2025. Part-year."]],p:{type:"q",q:"Practise: Q3 2026 grew 10.1%, Thiqah in both periods. Why cleanest?",o:["It is biggest","Same companies both sides = like-for-like","Quarters are cleaner"],a:1,why:"Exactly. Same perimeter both sides = honest comparison.",pw:["Size is not the point. Same perimeter is.","","Quarters are not cleaner. Same companies both sides is."]}},
+{t:"Three segments, three jobs",s:"Digital · BPO · Professional Services",v:"segments",hook:"Segment = a slice reported separately. Elm has three. They are not equal.",q:"Predict: which slice is tiny, under 2% of sales?",o:["Digital Business","Business Process Outsourcing (BPO)","Professional Services"],a:2,w:["Digital is the giant, ~71% of 2025 sales.","BPO is the second slice, roughly a quarter of sales.",""],r:["Professional Services: <b>SAR 182 million, 1.9%</b> of 2025 sales. <span class='t-tag t-actual'>Actual</span>","BPO = running processes for clients. People-heavy, lower margin.","Digital = platforms. Scalable, higher margin."],g:[["BPO","Business Process Outsourcing: doing a client's back-office work."],["Gross profit","Sales minus direct cost of delivering them."]],p:{type:"q",q:"Practise: Digital ~71% of 2025 sales, ~86% of gross profit. Digital is…",o:["Less profitable per riyal","Much more profitable per riyal","The same"],a:1,why:"Yes. Far more profit per riyal. Mix matters next.",pw:["Reverse: 71% of sales making 86% of profit means more per riyal.","","Not the same. Profit share beats sales share."]}},
 {t:"Mix is the margin swing factor",s:"Move the slider",v:"mix",hook:"Mix = each segment's share. Digital margin ~47–49%. BPO ~20–24%. Shifting sales moves group margin even if neither margin changes.",q:"Predict: Digital share rises 74% → 76%. Group gross margin…",o:["Falls","Rises about half a point","Does not move"],a:1,w:["Reverse. More high-margin Digital lifts the average.","","It moves. Mix alone moves margin, no price change needed."],r:["Each point shifting Digital → BPO costs roughly <b>0.25 points</b> of group margin. <span class='t-tag t-derived'>Derived</span>","Model holds Digital <b>74.1–75.7%</b>, inside 73–76%. <span class='t-tag t-analytics'>Analytics</span>"],g:[["Gross margin","Gross profit ÷ revenue."]],p:{type:"slider",label:"Digital share of revenue",min:64,max:82,val:74,unit:"%",band:[73,76],calc:function(v){var m=v*.48+(98-v)*.22+2*.20;return{big:m.toFixed(1)+"%",sub:"Group gross margin at "+v+"% Digital (practise maths: Digital 48%, BPO 22%). Model band 73–76%. Above 76% needs evidence.",pct:m*2}}}},
 {t:"Gross margin: read the right basis",s:"42.2% vs 40.7%, not 38.9%",v:"bridge",hook:"Reclassify = move a cost to a different row. Old and new numbers stop being comparable.",q:"Predict: 9M 2026 margin 42.2%. Fair comparison?",o:["38.9% old-basis 2025","40.7% reclassified comparative","Either"],a:1,w:["38.9% is the old basis. Comparing across bases flatters Elm.","","Never either. Basis must match."],r:["Fair read: <b>42.2% vs 40.7%</b> reclassified. <span class='t-tag t-actual'>Actual</span>","38.9% would flatter Elm by mixing bases.","Model group margin near <b>41%</b>. <span class='t-tag t-analytics'>Analytics</span>"],g:[["Basis","Classification rules behind a number. Compare like with like."]],p:{type:"slider",label:"BPO gross margin",min:14,max:30,val:22,unit:"%",band:[20,24],calc:function(v){var m=.74*48+.24*v+.02*20;return{big:m.toFixed(1)+"%",sub:"Group margin if BPO is "+v+"% (Digital 48%, 74% share). BPO neared 18.5% in 2025. Envelope 20–24%.",pct:m*2}}}},
 {t:"Opex: cost of running it",s:"16.5–18.0% of revenue",v:"opex",hook:"Opex = operating expenses below gross profit. Two traps hide here.",q:"Predict: share-based payment (pay partly in shares) is…",o:["Free, ignore it","A real recurring cost","One-off, add back"],a:1,w:["Not free. Owners get diluted. That is pay.","","It recurs every year. Not a one-off."],r:["Model opex <b>~17.4%</b> of revenue, inside 16.5–18.0%. <span class='t-tag t-analytics'>Analytics</span>","Share pay dilutes owners. Real cost.","Credit losses never added back as one-off."],g:[["Share-based payment","Pay in shares instead of cash. Still pay."],["ECL","Expected credit losses: owed money that may never arrive."]],p:{type:"q",q:"Practise: Q3 opex 15.2%. Annualise it?",o:["Yes, use 15.2%","No. One quarter is not a year"],a:1,why:"Correct. Model refuses to annualise one good quarter.",pw:["One good quarter is not a year. Model holds ~17.4%.",""]}},
 {t:"Working capital: money stuck in timing",s:"Receivables · contract assets · liabilities",v:"wcdays",hook:"Working capital = money tied up between doing work and getting paid. Days = days of sales sitting in each bucket.",q:"Predict: Elm waits longest on…",o:["Receivables: billed, unpaid (130–145 days)","Contract liabilities: paid before work (48–60)","Payables: Elm owes others (105–125)"],a:0,w:["","Contract liabilities are cash received early. That helps, not waits.","Payables are Elm owing others. Long, but shorter than receivables."],r:["Receivables <b>130–145 days</b>. Contract assets <b>40–52</b> (done, not billed). <span class='t-tag t-analytics'>Analytics</span>","Contract liabilities <b>48–60 days</b>: paid ahead. Helps cash.","Receivables under 110 days: killed as unsupported."],g:[["Contract asset","Work delivered, not yet billable."],["Contract liability","Cash received before work. You owe the work."]],p:{type:"q",q:"Practise: receivables days fall. Cash?",o:["Comes in faster. Good.","Slows. Bad."],a:0,why:"Yes. Faster collection frees cash without selling more.",pw:["","Falling days = faster collection. Cash improves."]}},
-{t:"Payables fund the growth",s:"The SAR 3.5bn engine",v:"payables",hook:"Payables = money Elm owes others, including over SAR 1.1bn to government entities. Owing longer means others fund your operations.",q:"Predict: payables + other current liabilities, Dec 2025?",o:["SAR 338m","SAR 3,482m","SAR 59m"],a:1,w:["338m is net working capital, after payables fund receivables.","","59m was the one-off gain, lesson 11. Payables are far bigger."],r:["<b>SAR 3,481,748,449</b> Dec 2025; SAR 3,039,245,263 Sep 2026. <span class='t-tag t-actual'>Actual</span>","Net working capital only <b>~SAR 338m</b>. Payables fund most receivables.","Government timing both ways: big receivables AND big payables."],g:[["Net working capital","Receivables + contract assets − payables − contract liabilities, roughly."]],p:{type:"slider",label:"Payables days",min:60,max:150,val:115,unit:" days",band:[105,125],calc:function(v){var c=(v-115)*30;return{big:(c>=0?"+":"")+c.toLocaleString()+"m SAR",sub:"Practise maths: each payables day ≈ SAR 30m cash at Elm's scale. Band 105–125 days. Below ~105 the cash story breaks.",pct:v/1.5}}}},
+{t:"Payables fund the growth",s:"The SAR 3.5 billion engine",v:"payables",hook:"Payables = money Elm owes others, including over SAR 1.09 billion to government entities. Owing longer means others fund your operations.",q:"Predict: payables + other current liabilities, Dec 2025?",o:["SAR 338 million","SAR 3.48 billion","SAR 59 million"],a:1,w:["SAR 338 million is net working capital, after payables fund receivables.","","SAR 59 million was the one-off gain, lesson 11. Payables are far bigger."],r:["<b>SAR 3,481,748,449</b> Dec 2025; SAR 3,039,245,263 Sep 2026. <span class='t-tag t-actual'>Actual</span>","Net working capital only <b>~SAR 338 million</b>. Payables fund most receivables.","Government timing both ways: big receivables AND big payables."],g:[["Net working capital","Receivables + contract assets − payables − contract liabilities, roughly."]],p:{type:"slider",label:"Payables days",min:60,max:150,val:115,unit:" days",band:[105,125],calc:function(v){var c=(v-115)*30;return{big:(c>=0?"+":"")+c.toLocaleString()+"m SAR",sub:"Practise maths: each payables day ≈ SAR 30 million cash at Elm's scale. Band 105–125 days. Below ~105 the cash story breaks.",pct:v/1.5}}}},
 {t:"Cash conversion over 100%: how?",s:"113% is not magic",v:"conversion",hook:"Conversion = operating cash flow ÷ operating profit. Over 100% works when payables grow with sales.",q:"Predict: clean-year conversion in rebuilt model?",o:["About 60%","About 85%","About 113%"],a:2,w:["Too low. Payables growth pushes cash above profit.","85% was 9M 2026, a payables pay-down period. Not run rate.",""],r:["Clean years <b>~113%</b>, inside re-debated 105–120%. <span class='t-tag t-analytics'>Analytics</span>","9M 2026 ~85% = payables pay-down. 2025 ~127% = acquisition-flattered. Neither is run rate.","First model missed payables. Envelope re-debated, not silently widened."],g:[["Run rate","Normal repeatable level, excluding one-off distortions."]],p:{type:"q",q:"Practise: payables days collapse below 105. Conversion…",o:["Rises","Falls hard. Cash was rented from suppliers"],a:1,why:"Right. Over-100% conversion is rented from payables. Rent can end.",pw:["Reverse. Paying suppliers faster drains the rented cash.",""]}},
-{t:"Capex light, loans to zero",s:"Financing in plain words",v:"cashpile",hook:"Capex = spending on long-lived assets. Software needs little. Loans amortise ~SAR 380m/year, to zero by 2030.",q:"Predict: light capex + payables-funded growth + loans ending = cash…",o:["Runs out","Piles up with no purpose","Stays flat"],a:1,w:["Reverse. Little capex, strong conversion, debt ending.","","Cash accumulates. Flat would need a use for it."],r:["Net cash incl. Murabaha peaks near <b>SAR 7,669m</b> in 2030. <span class='t-tag t-analytics'>Analytics</span>","Murabaha income separated, so treasury never flatters operations.","Hoarding over SAR 8,000m, no purpose: killed."],g:[["Murabaha deposit","Sharia-compliant deposit. Counted liquid, with sensitivities."],["Net cash","Cash-like assets minus borrowings."]],p:{type:"q",q:"Practise: why separate Murabaha income?",o:["Hide it","Investment income must not dress up core business","Tax"],a:1,why:"Exactly. Judge engine separately from savings account.",pw:["It is disclosed, just separated from operations.","","Not tax. It stops treasury flattering the engine."]}},
-{t:"Zakat and the one-off gain",s:"5.4%, not 2.1%",v:"zakat",hook:"Reported 2025 zakat ~2.1% of profit before zakat, flattered by a prior-year reversal. A SAR 59.1m gain was non-recurring.",q:"Predict: model zakat?",o:["2.1%, copy last year","~5.4%, inside 4.5–6.0%","0%"],a:1,w:["2.1% bakes in a one-off reversal.","","Zakat is a real recurring charge."],r:["Model <b>~5.4%</b>. Copying 2.1% bakes in a one-off. <span class='t-tag t-analytics'>Analytics</span>","Underlying profit excludes <b>SAR 59.1m</b> Sahel Al Madar gain. <span class='t-tag t-actual'>Actual</span>"],g:[["Non-recurring","Happens once. Exclude to see repeatable profit."]],p:{type:"q",q:"Practise: one-off gain lifts profit. Judging durability, you…",o:["Keep it in","Take it out, label it"],a:1,why:"Yes. Durability = repeatable.",pw:["Keeping it in overstates repeatable profit.",""]}},
-{t:"Capital return: give cash back",s:"Payout 38% → 45% → 50%",v:"payout",hook:"Payout = dividends ÷ profit. Cash piles up, owners get some back, only if cash test passes and SAR 2,000m floor stays.",q:"Predict: special return triggers when pre-special net cash passes…",o:["SAR 2,000m","SAR 6,000m","SAR 20,000m"],a:1,w:["2,000m is the liquidity floor that must stay, not the trigger.","","Far above the modelled peak near 7,669m. Never triggers."],r:["Payout <b>38%</b> 2026 → <b>45%</b> 2027 → <b>50%</b> from 2028, cash-test subject. <span class='t-tag t-analytics'>Analytics</span>","Special return above <b>SAR 6,000m</b>, deducted once from cash and equity.","Borrowing for dividends: killed."],g:[["Liquidity floor","Minimum safety cash. SAR 2,000m."],["Special return","Extra payout when cash exceeds needs."]],p:{type:"slider",label:"Dividend payout",min:20,max:70,val:50,unit:"%",band:[38,50],calc:function(v){return{big:v+"%",sub:v>55?"Above 55%: evidence-dependent. Model will not assume it.":v<35?"Bear zone 25–35%. Cash piles faster.":"Inside debated path. Still needs cash test + SAR 2,000m floor.",pct:v}}}},
+{t:"Capex light, loans to zero",s:"Financing in plain words",v:"cashpile",hook:"Capex = spending on long-lived assets. Software needs little. Loans amortise ~SAR 380 million/year, to zero by 2030.",q:"Predict: light capex + payables-funded growth + loans ending = cash…",o:["Runs out","Piles up with no purpose","Stays flat"],a:1,w:["Reverse. Little capex, strong conversion, debt ending.","","Cash accumulates. Flat would need a use for it."],r:["Net cash incl. Murabaha peaks near <b>SAR 7.67 billion</b> in 2030. <span class='t-tag t-analytics'>Analytics</span>","Murabaha income separated, so treasury never flatters operations.","Hoarding over SAR 8 billion, no purpose: killed."],g:[["Murabaha deposit","Sharia-compliant deposit. Counted liquid, with sensitivities."],["Net cash","Cash-like assets minus borrowings."]],p:{type:"q",q:"Practise: why separate Murabaha income?",o:["Hide it","Investment income must not dress up core business","Tax"],a:1,why:"Exactly. Judge engine separately from savings account.",pw:["It is disclosed, just separated from operations.","","Not tax. It stops treasury flattering the engine."]}},
+{t:"Zakat and the one-off gain",s:"5.4%, not 2.1%",v:"zakat",hook:"Reported 2025 zakat ~2.1% of profit before zakat, flattered by a prior-year reversal. A SAR 59.1 million gain was non-recurring.",q:"Predict: model zakat?",o:["2.1%, copy last year","~5.4%, inside 4.5–6.0%","0%"],a:1,w:["2.1% bakes in a one-off reversal.","","Zakat is a real recurring charge."],r:["Model <b>~5.4%</b>. Copying 2.1% bakes in a one-off. <span class='t-tag t-analytics'>Analytics</span>","Underlying profit excludes <b>SAR 59.1 million</b> Sahel Al Madar gain. <span class='t-tag t-actual'>Actual</span>"],g:[["Non-recurring","Happens once. Exclude to see repeatable profit."]],p:{type:"q",q:"Practise: one-off gain lifts profit. Judging durability, you…",o:["Keep it in","Take it out, label it"],a:1,why:"Yes. Durability = repeatable.",pw:["Keeping it in overstates repeatable profit.",""]}},
+{t:"Capital return: give cash back",s:"Payout 38% → 45% → 50%",v:"payout",hook:"Payout = dividends ÷ profit. Cash piles up, owners get some back, only if cash test passes and SAR 2 billion floor stays.",q:"Predict: special return triggers when pre-special net cash passes…",o:["SAR 2 billion","SAR 6 billion","SAR 20 billion"],a:1,w:["SAR 2 billion is the liquidity floor that must stay, not the trigger.","","Far above the modelled peak near SAR 7.67 billion. Never triggers."],r:["Payout <b>38%</b> 2026 → <b>45%</b> 2027 → <b>50%</b> from 2028, cash-test subject. <span class='t-tag t-analytics'>Analytics</span>","Special return above <b>SAR 6 billion</b>, deducted once from cash and equity.","Borrowing for dividends: killed."],g:[["Liquidity floor","Minimum safety cash. SAR 2 billion."],["Special return","Extra payout when cash exceeds needs."]],p:{type:"slider",label:"Dividend payout",min:20,max:70,val:50,unit:"%",band:[38,50],calc:function(v){return{big:v+"%",sub:v>55?"Above 55%: evidence-dependent. Model will not assume it.":v<35?"Bear zone 25–35%. Cash piles faster.":"Inside debated path. Still needs cash test + SAR 2 billion floor.",pct:v}}}},
 {t:"Breaks-if: falsifiable or opinion",s:"Four observable tripwires",v:"tripwires",hook:"Falsifiable = evidence could prove it wrong. Judgement: durable low-double-digit growth IF four things hold. Each checkable in filings.",q:"Predict: which is NOT a breaks-if?",o:["Digital mix stops holding","BPO margin relapses toward 18.5%","Share price falls Tuesday"],a:2,w:["That is a real tripwire. Mix holds the margin.","",""],r:["Breaks if: Digital mix fails · BPO relapses · payables below ~105 days · government timing one-way.","Share price not in model. Filings are the test.","95 live checks test these yearly."],g:[["Envelope","Approved assumption range. Outside needs new evidence."]],p:{type:"q",q:"Practise: growth above 19% is…",o:["Base case","Killed: unsupported by primary evidence"],a:1,why:"Right. Killed = refused, not merely unlikely.",pw:["Base case is low-double-digit. Above 19% was killed.",""]}},
 {t:"Labels, audit PASS, no valuation",s:"Read every number's type",v:"labels",hook:"Actual = filings. Derived = arithmetic on actuals. Analytics = forward model in debated envelopes. Never mix silently.",q:"Predict: audit PASS means…",o:["Elm is a good investment","Model consistent: balance ties, 95 checks pass","Forecasts will happen"],a:1,w:["No valuation was done. PASS says nothing about price.","","PASS is consistency, not prophecy."],r:["PASS after four narrowing failures + repairs. Balance constructed, not plugged.","No valuation: discount rate, comparables, terminal value = separate governed stage, unapproved.","Method proven. Per-share value deliberately not claimed."],g:[["Plugged","Forcing balance with a fudge number. Not here."],["Terminal value","Value beyond forecast years. Most assumption-heavy."]],p:{type:"q",q:"Final: 2027 growth 11.9% is…",o:["Actual","Derived","Analytics, inside 10–13% envelope"],a:2,why:"Perfect. Now you know what kind of number you are reading.",pw:["2027 has not happened. Not an actual.","Not arithmetic on filings. It is a modelled assumption.",""]}}
 ];
@@ -2595,7 +2782,7 @@ function renderRail(){rail.innerHTML=L.map(function(l,i){return '<button class="
 function vrow(lab,w,cls,val){return '<div class="t-vrow"><span class="t-vlab">'+lab+'</span><span class="t-vtrack"><i class="'+cls+'" data-w="'+w+'"></i></span><b class="t-mono">'+val+'</b></div>'}
 function visual(i){var l=L[i],h='';
 if(l.v==='share')h='<div class="t-vtitle">Revenue share, 9M 2026 <span class="t-tag t-actual">Actual</span></div><div class="t-big t-mono"><span class="t-count" data-to="74.1" data-dec="1">0</span>%</div><div class="t-stack" style="margin-top:12px"><i class="t-vfill" data-w="74.1"></i><i class="t-vfill2" data-w="25.9"></i></div><div class="t-legend"><span><span class="t-sw" style="background:var(--accent-fill)"></span>Digital Business</span><span><span class="t-sw" style="background:var(--ink2)"></span>Everything else</span></div>';
-else if(l.v==='waterfall')h='<div class="t-vtitle">Revenue bridge 2025, SAR m <span class="t-tag t-derived">Derived</span> · scrub it</div>'
+else if(l.v==='waterfall')h='<div class="t-vtitle">Revenue bridge 2025, SAR billion <span class="t-tag t-derived">Derived</span> · scrub it</div>'
 +vrow('2024 base',78,'vfill2','7,407')+vrow('+ Thiqah (bought)',34,'vfill3','<span id="t-wf-thiqah">0</span>')+vrow('+ Underlying (earned)',30,'vfill','<span id="t-wf-under">0</span>')
 +'<div class="t-big t-mono" id="t-wf-total">7,407</div><input type="range" min="0" max="100" value="0" aria-label="Scrub revenue bridge" oninput="Teach.scrub(this)"><div class="t-bandlab"><span>2024</span><span>2025: 9,465</span></div>';
 else if(l.v==='segments')h='<div class="t-vtitle">2025 sales share vs gross-profit share <span class="t-tag t-actual">Actual</span></div>'
@@ -2611,21 +2798,21 @@ else if(l.v==='opex')h='<div class="t-vtitle">Opex, % of revenue <span class="t-
 else if(l.v==='wcdays')h='<div class="t-vtitle">Working-capital days timeline <span class="t-tag t-analytics">Analytics</span></div>'
 +vrow('Receivables 130–145',92,'vfillbad','~137')+vrow('Payables 105–125',77,'vfillok','~115')+vrow('Contract liabilities 48–60',36,'vfillok','~54')+vrow('Contract assets 40–52',31,'vfill3','~46')
 +'<p class="t-hook" style="margin:8px 0 0">Waits longest to be paid. Owes almost as long. That gap is the cash story.</p>';
-else if(l.v==='payables')h='<div class="t-vtitle">Dec 2025, SAR m <span class="t-tag t-actual">Actual</span></div>'
+else if(l.v==='payables')h='<div class="t-vtitle">Dec 2025, SAR billion <span class="t-tag t-actual">Actual</span></div>'
 +vrow('Payables + other CL',100,'vfill','3,482')+vrow('Net working capital',10,'vfill3','~338')
-+'<p class="t-hook" style="margin:8px 0 0">Drag payables days below. Each day ≈ SAR 30m cash.</p>';
++'<p class="t-hook" style="margin:8px 0 0">Drag payables days below. Each day ≈ SAR 30 million cash.</p>';
 else if(l.v==='conversion')h='<div class="t-vtitle">Profit → cash, clean year <span class="t-tag t-analytics">Analytics</span></div>'
 +vrow('Operating profit',80,'vfill2','100')+vrow('Operating cash flow',90,'vfillok','~113')
 +'<div class="t-big t-mono"><span class="t-count" data-to="113" data-dec="0">0</span>%</div><p class="t-hook" style="margin:6px 0 0">Extra 13 rented from growing payables. Envelope 105–120%.</p>';
 else if(l.v==='cashpile')h='<div class="t-vtitle">Net cash incl. Murabaha, 2030 peak <span class="t-tag t-analytics">Analytics</span></div><div class="t-big t-mono">SAR <span class="t-count" data-to="7669" data-dec="0">0</span>m</div>'
 +vrow('Liquidity floor',26,'vfill2','2,000')+vrow('Special-return trigger',78,'vfill3','6,000')+vrow('2030 peak',100,'vfill','7,669')
-+'<p class="t-hook" style="margin:8px 0 0">Loans amortise ~SAR 380m/year to zero by 2030.</p>';
++'<p class="t-hook" style="margin:8px 0 0">Loans amortise ~SAR 380 million/year to zero by 2030.</p>';
 else if(l.v==='zakat')h='<div class="t-vtitle">Zakat, % of profit before zakat</div>'
 +vrow('Reported 2025 (flattered)',35,'vfill3','~2.1%')+vrow('Model',90,'vfill','~5.4%')
-+'<p class="t-hook" style="margin:8px 0 0">Envelope 4.5–6.0% <span class="t-tag t-analytics">Analytics</span> · SAR 59.1m one-off gain excluded <span class="t-tag t-actual">Actual</span></p>';
++'<p class="t-hook" style="margin:8px 0 0">Envelope 4.5–6.0% <span class="t-tag t-analytics">Analytics</span> · SAR 59.1 million one-off gain excluded <span class="t-tag t-actual">Actual</span></p>';
 else if(l.v==='payout')h='<div class="t-vtitle">Payout path + cash guardrails <span class="t-tag t-analytics">Analytics</span></div>'
 +vrow('2026 payout',63,'vfill2','38%')+vrow('2027 payout',75,'vfill2','45%')+vrow('2028+ payout',83,'vfill','50%')
-+'<p class="t-hook" style="margin:8px 0 0">Floor SAR 2,000m stays. Special return only above SAR 6,000m.</p>';
++'<p class="t-hook" style="margin:8px 0 0">Floor SAR 2 billion stays. Special return only above SAR 6 billion.</p>';
 else if(l.v==='tripwires')h='<div class="t-vtitle">Tap a tripwire. See what breaks.</div><div class="t-trip" id="t-trip">'
 +'<button onclick="Teach.trip(this)"><b>Digital mix</b><small>Holds 73–76%</small></button>'
 +'<button onclick="Teach.trip(this)"><b>BPO margin</b><small>Holds 20–24%, not back to 18.5%</small></button>'
@@ -2755,7 +2942,7 @@ main.innerHTML='<article class="t-card" id="t-card"><div class="t-kicker">Capsto
 +'<div class="t-capstat"><small>Cash kept index</small><span class="t-big t-mono" id="t-cap-kept"></span></div></div>'
 +'<div class="t-guard" id="t-cap-guard"></div>'
 +'<div class="t-nav"><button class="t-btn" onclick="Teach.go('+(L.length-1)+')">← Lesson 14</button><button class="t-btn" onclick="Teach.openSheet()">Detail panel</button><button class="t-btn t-primary" onclick="Teach.finish()">Finish ✓</button></div></article>'
-+'<p class="t-foot" style="margin-top:12px">Sandbox uses lesson practise maths only. Real envelopes: mix 73–76% · BPO 20–24% · payables 105–125 days · payout path 38→45→50%, floor SAR 2,000m, special return above SAR 6,000m. Not investment advice.</p>';
++'<p class="t-foot" style="margin-top:12px">Sandbox uses lesson practise maths only. Real envelopes: mix 73–76% · BPO 20–24% · payables 105–125 days · payout path 38→45→50%, floor SAR 2 billion, special return above SAR 6 billion. Not investment advice.</p>';
 capUpdate()}
 function capSlide(key,el){cap[key]=+el.value;capUpdate()}
 function guardRow(name,val,st,note){return '<div><span><b>'+name+'</b> · '+note+'</span><span class="t-st t-g-'+st+'">'+val+'</span></div>'}
@@ -2775,7 +2962,7 @@ document.getElementById('t-cap-guard').innerHTML=
 guardRow('Digital mix',lab(st(mix,73,76,70,79)),st(mix,73,76,70,79),mix+'% vs 73–76% envelope')
 +guardRow('BPO margin',lab(bpo<18.5?'red':st(bpo,20,24,18.5,27)),bpo<18.5?'red':st(bpo,20,24,18.5,27),bpo+'% vs 20–24%; relapse zone near 18.5%')
 +guardRow('Payables days',lab(pay<105?'red':st(pay,105,125,105,135)),pay<105?'red':st(pay,105,125,105,135),pay+' days; below ~105 conversion breaks')
-+guardRow('Payout',lab(payout>65?'red':payout>55?'amber':payout<25?'amber':'ok'),payout>65?'red':payout>55?'amber':payout<25?'amber':'ok',payout+'% vs 38→45→50% path, cash test + SAR 2,000m floor')}
++guardRow('Payout',lab(payout>65?'red':payout>55?'amber':payout<25?'amber':'ok'),payout>65?'red':payout>55?'amber':payout<25?'amber':'ok',payout+'% vs 38→45→50% path, cash test + SAR 2 billion floor')}
 /* ---------- Sheet ---------- */
 var lastFocus=null;
 function openSheet(){lastFocus=document.activeElement;
