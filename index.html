@@ -1026,7 +1026,7 @@ addEventListener('DOMContentLoaded',()=>{
 </style>
 <script>addEventListener('DOMContentLoaded',()=>{const ex=document.querySelector('.explainers');if(ex&&innerWidth<=640&&!document.getElementById('sceneNext')){
  const b=document.createElement('button');b.id='sceneNext';b.className='pillbtn';b.textContent='Next 3D scene →';b.style.cssText='min-height:48px;margin:8px 0';
- b.onclick=()=>ex.scrollBy({left:ex.clientWidth*.86,behavior:'smooth'});ex.parentNode.insertBefore(b,ex.nextSibling);}});</script></head><body data-tab="dashboard">
+ b.onclick=()=>ex.scrollBy({left:ex.clientWidth*.86,behavior:'smooth'});ex.parentNode.insertBefore(b,ex.nextSibling);}});</script><style>/* laptop-check-v12 */ .hero h1,.hero .sub{opacity:1!important;transform:none!important}</style></head><body data-tab="dashboard">
 <a class="skip" href="#main">Skip to content</a>
 
 <div id="glow" aria-hidden="true"></div>
@@ -1325,7 +1325,7 @@ window.__bindTilt = function(){
   });
 };
 
-function fmt(v){ return v==null ? '—' : (Math.abs(v)>=1000?(v/1000).toFixed(2)+' billion':v.toLocaleString('en-US')+' million'); }
+function fmt(v){ return v==null ? '—' : (Math.abs(v)>=1000?(v/1000+1e-9).toFixed(2)+' billion':v.toLocaleString('en-US')+' million'); }
 function tag(kind){ return '<span class="tag '+kind+'">'+kind.charAt(0).toUpperCase()+kind.slice(1)+'</span>'; }
 function bars(series, unit, cls){
   var vals = series.filter(function(v){return v!=null;});
@@ -1542,8 +1542,8 @@ function stacked(){var mob=window.innerWidth<620,w=mob?400:640,h=300,pad=mob?36:
 [0,5000,10000,15000].forEach(function(v){var y=h-28-(h-58)*v/max;s+='<line x1="'+pad+'" y1="'+y+'" x2="'+(w-8)+'" y2="'+y+'" stroke="#edf1f4"/><text x="'+(pad-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#8496a6">'+(v/1000)+'k</text>'});
 s+=shade(mode==="actual"?pad+8:pad+18+2*((w-pad-30)/7)-10,mode==="actual"?pad+18+1*((w-pad-30)/7)+bw+10:w-10,h,mode==="actual"?"ACTUALS":"ANALYTICS");
 Y.forEach(function(y,i){var x=pad+18+i*((w-pad-30)/7),base=h-28,on=inMode(i);
-[["digital","#00929A"],["bpo","#5B57B8"],["ps","#C27A12"]].forEach(function(k){var bh=(h-58)*D[k[0]][i]/max;base-=bh;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+base+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(on?k[1]:"#dde4ea")+'"><title>'+y+' '+k[0]+': SAR '+D[k[0]][i].toLocaleString()+'m</title></rect>'});
-if(on)s+='<text x="'+(x+bw/2)+'" y="'+(base-7)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#14202b">'+(D.total[i]/1000).toFixed(2)+'</text>';
+[["digital","#00929A"],["bpo","#5B57B8"],["ps","#C27A12"]].forEach(function(k){var bh=(h-58)*D[k[0]][i]/max;base-=bh;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+base+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(on?k[1]:"#dde4ea")+'"><title>'+y+' '+k[0]+': SAR '+D[k[0]][i].toLocaleString()+' billion</title></rect>'});
+if(on)s+='<text x="'+(x+bw/2)+'" y="'+(base-7)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#14202b">'+(D.total[i]/1000+1e-9).toFixed(2)+'</text>';
 s+=yearLabel(x+bw/2,h,i)});
 return s+'</svg>'}
 function line(id,data,min,max,color,band,fmt){var w=window.innerWidth<620?400:560,h=260,pad=window.innerWidth<620?36:42,s='<svg viewBox="0 0 '+w+' '+h+'" role="img">';
@@ -1569,9 +1569,9 @@ var y8=h-30-(h-58)*8000/max;s+='<line x1="'+pad+'" y1="'+y8+'" x2="'+(w-8)+'" y2
 s+=shade(mode==="actual"?pad+4:pad+14+2*((w-pad-24)/7)-10,mode==="actual"?pad+14+1*((w-pad-24)/7)+bw0()+10:w-10,h,mode==="actual"?"ACTUALS":"ANALYTICS");
 function bw0(){return mob?30:44}
 Y.forEach(function(y,i){var x=pad+14+i*((w-pad-24)/7),bw=mob?30:44,on=inMode(i);
-if(D.cash[i]!=null){var bh=(h-58)*D.cash[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+(h-30-bh)+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+(on?"#5B57B8":"#dde4ea")+'"><title>'+y+' net cash: SAR '+(D.cash[i]/1000).toFixed(2)+'m</title></rect>';if(on)s+='<text x="'+(x+bw/2)+'" y="'+(h-38-bh)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#33475a">'+(D.cash[i]/1000).toFixed(2)+'</text>'}
+if(D.cash[i]!=null){var bh=(h-58)*D.cash[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+(h-30-bh)+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+(on?"#5B57B8":"#dde4ea")+'"><title>'+y+' net cash: SAR '+(D.cash[i]/1000+1e-9).toFixed(2)+' billion</title></rect>';if(on)s+='<text x="'+(x+bw/2)+'" y="'+(h-38-bh)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#33475a">'+(D.cash[i]/1000+1e-9).toFixed(2)+'</text>'}
 if(D.cash[i]==null&&on){s+='<text x="'+(x+bw/2)+'" y="'+(h-40)+'" text-anchor="middle" font-size="10.5" fill="#8496a6">n/a</text>'}
-if(D.special[i]>0){var sh=(h-58)*D.special[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*70+120)+'ms" x="'+(x+bw+3)+'" y="'+(h-30-sh)+'" width="14" height="'+sh+'" rx="3" fill="'+(on?"#C27A12":"#dde4ea")+'"><title>'+y+' special return paid out: SAR '+D.special[i].toLocaleString()+'m</title></rect>';if(on)s+='<text x="'+(x+bw+10)+'" y="'+(h-38-sh)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#8a5a00">'+D.special[i].toLocaleString()+'</text>'}
+if(D.special[i]>0){var sh=(h-58)*D.special[i]/max;s+='<rect class="bar" style="animation-delay:'+(i*70+120)+'ms" x="'+(x+bw+3)+'" y="'+(h-30-sh)+'" width="14" height="'+sh+'" rx="3" fill="'+(on?"#C27A12":"#dde4ea")+'"><title>'+y+' special return paid out: SAR '+D.special[i].toLocaleString()+' billion</title></rect>';if(on)s+='<text x="'+(x+bw+10)+'" y="'+(h-38-sh)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#8a5a00">'+D.special[i].toLocaleString()+'</text>'}
 s+=yearLabel(x+bw/2,h,i)});
 document.getElementById('cash').innerHTML=s+'</svg>'}
 function render(){document.getElementById('rev').innerHTML=stacked();
@@ -1591,7 +1591,7 @@ forecast:"<b>Analytics 2026E–2030E</b> · Payables 115d · Conversion ~113%"};
 var KPI_PANEL={all:["revenue","revenue","conversion","capital"],actual:["revenue","revenue","margin","working"],forecast:["revenue","revenue","conversion","capital"]};
 function renderKpis(){document.getElementById('kpis').innerHTML=KPIS[mode].map(function(k,i){return '<article class="card kpi tilt" tabindex="0" role="button" data-panel="'+KPI_PANEL[mode][i]+'" aria-label="Detail panel"><span class="tag '+k[0]+'">'+k[1]+'</span><div class="n"><span class="count" data-val="'+k[2]+'">'+k[2]+'</span></div><div class="l">'+k[3]+'</div><span class="open-hint">Detail</span></article>'}).join('');if(window.__bindTilt)window.__bindTilt();if(window.__countUp)window.__countUp()}
 var rows=[["Digital revenue",D.digital],["BPO revenue",D.bpo],["Professional Services",D.ps],["Total revenue",D.total],["Digital share %",D.share],["Gross margin %",D.gross],["Operating margin %",D.oper],["Cash conversion %",D.conv],["Payables days",D.pay],["Net cash SAR billion",D.cash],["Special return SAR billion",D.special]];
-function renderTable(){document.getElementById('tbl').innerHTML='<tr><th>Item</th>'+Y.map(function(y,i){return '<th class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'">'+y+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v,i){return '<td class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'" style="'+(inMode(i)?"":"color:#c3ced7")+'">'+(v==null?'—':(Math.abs(v)>=1000?(v/1000).toFixed(2):v.toLocaleString()))+'</td>'}).join('')+'</tr>'}).join('')}
+function renderTable(){document.getElementById('tbl').innerHTML='<tr><th>Item</th>'+Y.map(function(y,i){return '<th class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'">'+y+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v,i){return '<td class="'+(inMode(i)&&mode!=="all"?"col-in":"")+'" style="'+(inMode(i)?"":"color:#c3ced7")+'">'+(v==null?'—':(Math.abs(v)>=1000?(v/1000+1e-9).toFixed(2):v.toLocaleString()))+'</td>'}).join('')+'</tr>'}).join('')}
 function setMode(m){mode=m;document.body.dataset.mode=m;
 document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('on',x.dataset.mode===m)});
 document.getElementById('modeBanner').innerHTML=BANNERS[m];
@@ -2165,11 +2165,11 @@ function spark(data,idx,w,h){
 window.renderKpis=function(){
   var i=sel, rev=D.total[i], cash=D.cash[i], conv=D.conv[i];
   var k=[
-   [i<=1?'actual':'analytics',KIND(i),(rev/1000).toFixed(2),Y[i]+' revenue, SAR billion<br>Digital SAR '+(D.digital[i]/1000).toFixed(2)+' billion · BPO SAR '+(D.bpo[i]/1000).toFixed(2)+' billion','revenue',spark(D.total,i,280,56)],
+   [i<=1?'actual':'analytics',KIND(i),(rev/1000+1e-9).toFixed(2),Y[i]+' revenue, SAR billion<br>Digital SAR '+(D.digital[i]/1000+1e-9).toFixed(2)+' billion · BPO SAR '+(D.bpo[i]/1000+1e-9).toFixed(2)+' billion','revenue',spark(D.total,i,280,56)],
    ['derived','Derived',D.share[i].toFixed(1)+'%',Y[i]+' Digital share of revenue<br>Band 73–76% · Analytics','margin',spark(D.share,i,280,56)],
    ['derived','Derived',D.gross[i].toFixed(1)+'%',Y[i]+' gross margin<br>Operating '+D.oper[i].toFixed(1)+'%','margin',''],
    cash==null?['derived','Derived','—',Y[i]+' net cash n/a in model<br>Payables '+(D.pay[i]?D.pay[i]+'d':'n/a'),'capital','']:
-     [i<=1?'actual':'analytics',KIND(i),(cash/1000).toFixed(2),Y[i]+' net cash incl. Murabaha, SAR billion<br>'+(conv?'Conversion '+conv.toFixed(1)+'% derived':'Below SAR 8 billion limit'),'capital','']
+     [i<=1?'actual':'analytics',KIND(i),(cash/1000+1e-9).toFixed(2),Y[i]+' net cash incl. Murabaha, SAR billion<br>'+(conv?'Conversion '+conv.toFixed(1)+'% derived':'Below SAR 8 billion limit'),'capital','']
   ];
   document.getElementById('kpis').innerHTML=k.map(function(x){
     return '<article class="card kpi tilt" tabindex="0" role="button" data-panel="'+x[4]+'" aria-label="Detail panel"><span class="tag '+x[0]+'">'+x[1]+'</span><div class="n"><span class="count" data-val="'+x[2]+'">'+x[2]+'</span></div><div class="l">'+x[3]+'</div>'+x[5]+'<span class="open-hint">Detail</span></article>';
@@ -2328,7 +2328,7 @@ ticks.innerHTML=Y.map(function(y,i){return '<button type="button" data-y="'+i+'"
 var tickBtns=Array.prototype.slice.call(ticks.querySelectorAll('button'));
 tickBtns.forEach(function(b){b.onclick=function(){setYear(+b.dataset.y);};});
 function banner(i){
-  return '<b><span class="b-y">'+Y[i]+' · '+KIND(i)+'</span></b> · Revenue SAR <span class="b-rev">'+(D.total[i]/1000).toFixed(2)+'</span>m · Digital <span class="b-share">'+D.share[i].toFixed(1)+'</span>% · Gross <span class="b-gross">'+D.gross[i].toFixed(1)+'</span>%'+
+  return '<b><span class="b-y">'+Y[i]+' · '+KIND(i)+'</span></b> · Revenue SAR <span class="b-rev">'+(D.total[i]/1000+1e-9).toFixed(2)+'</span> billion · Digital <span class="b-share">'+D.share[i].toFixed(1)+'</span>% · Gross <span class="b-gross">'+D.gross[i].toFixed(1)+'</span>%'+
    '<span class="b-extra">'+(D.conv[i]?' · Conversion '+D.conv[i].toFixed(1)+'%':'')+(D.pay[i]?' · Payables '+D.pay[i]+'d':'')+'</span>'+
    '<br><span class="b-src" style="opacity:.85">'+(i<=1?'Source: Elm primary filings.':'Analytics inside approved envelopes. Not a forecast of record.')+'</span>';
 }
@@ -2392,7 +2392,7 @@ function lerpArr(arr,pos){
   if(arr[a]==null||arr[b]==null)return null;
   return arr[a]+(arr[b]-arr[a])*t;
 }
-function fmtInt(v){return v==null?'—':(Math.abs(v)>=1000?(v/1000).toFixed(2):Math.round(v).toLocaleString());}
+function fmtInt(v){return v==null?'—':(Math.abs(v)>=1000?(v/1000+1e-9).toFixed(2):Math.round(v).toLocaleString());}
 function fmt1(v){return v==null?'—':v.toFixed(1);}
 var curPos=1,lastNearest=-1,dragging=false,moving=false,trackW=0,animId=0;
 function measureTrack(){trackW=scrub.clientWidth||trackW;}
@@ -2523,14 +2523,14 @@ function settleYear(i,keepMode){
   suppressAnim=false;
   var payPill=document.getElementById('payPill'),digPill=document.getElementById('digPill'),digShare=document.getElementById('digShare');
   if(payPill&&D.pay[sel])payPill.textContent=Y[sel]+' · payables '+D.pay[sel]+'d · '+KIND(sel);
-  if(digPill)digPill.textContent=Y[sel]+' · Digital SAR '+(D.digital[sel]/1000).toFixed(2)+' billion of SAR '+(D.total[sel]/1000).toFixed(2)+' billion';
+  if(digPill)digPill.textContent=Y[sel]+' · Digital SAR '+(D.digital[sel]/1000+1e-9).toFixed(2)+' billion of SAR '+(D.total[sel]/1000+1e-9).toFixed(2)+' billion';
   if(digShare)digShare.textContent='Digital '+D.share[sel].toFixed(1)+'% of revenue · '+Y[sel];
   var ps=document.getElementById('payDays');
   if(ps&&D.pay[sel]&&+ps.value!==D.pay[sel]){ps.value=D.pay[sel];ps.dispatchEvent(new Event('input',{bubbles:true}));
     if(payPill)payPill.textContent=Y[sel]+' · payables '+D.pay[sel]+'d · '+KIND(sel);}
   var digBtn=document.getElementById(sel<=1?'digActualBtn':'digForecastBtn');
   if(digBtn&&!digBtn.classList.contains('on'))digBtn.click();
-  if(digPill)digPill.textContent=Y[sel]+' · Digital SAR '+(D.digital[sel]/1000).toFixed(2)+' billion of SAR '+(D.total[sel]/1000).toFixed(2)+' billion';
+  if(digPill)digPill.textContent=Y[sel]+' · Digital SAR '+(D.digital[sel]/1000+1e-9).toFixed(2)+' billion of SAR '+(D.total[sel]/1000+1e-9).toFixed(2)+' billion';
   if(digShare)digShare.textContent='Digital '+D.share[sel].toFixed(1)+'% of revenue · '+Y[sel];
   cacheHeroBanner();cacheSparks();lastNearest=-1;
   renderPos(sel);
